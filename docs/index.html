@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<script>(function(){var r=document.documentElement;try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion')}catch(e){}try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);t=t==='light'?'light':'dark';r.setAttribute('data-theme',t);r.style.colorScheme=t}catch(e){r.setAttribute('data-theme','dark')}})();</script>
+<script>(function(){var r=document.documentElement;try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion')}catch(e){}try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';r.setAttribute('data-theme',t);r.style.colorScheme=t}catch(e){r.setAttribute('data-theme','dark')}})();</script>
 <title>popcornpals: watch videos together, in sync, with friends</title>
 <meta name="description" content="Start a room, invite up to 4 friends with six words, and watch YouTube videos, your own video files or a shared screen in sync, with voice and chat. Peer to peer, no account.">
 <link rel="canonical" href="https://kwy404.github.io/popcornpals/">
 <meta name="author" content="Alexandre Kohler">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#f5f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="popcornpals">
 <meta property="og:locale" content="en_US">
