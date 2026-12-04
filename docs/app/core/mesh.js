@@ -17,8 +17,8 @@
 // The protocol only needs links with offer(), answer(), complete(), send()
 // and close(), so tests run it over an in-memory transport.
 
-import { randomId } from './crypto.js?v=2e4b8762ce';
-import { Emitter } from './emitter.js?v=2e4b8762ce';
+import { randomId } from './crypto.js?v=8d18b76429';
+import { Emitter } from './emitter.js?v=8d18b76429';
 
 export { Emitter };
 

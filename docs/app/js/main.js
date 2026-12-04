@@ -3,31 +3,31 @@
 // the room, the players, voice and screen share, and the sync loop that keeps
 // this screen on the room's clock.
 
-import { translate, pickLang, LANGS, HTML_LANG, LANG_NAMES } from './i18n.js?v=2e4b8762ce';
-import { wireControls } from './controls.js?v=2e4b8762ce';
-import { Room } from './room.js?v=2e4b8762ce';
-import { FilePlayer, ScreenView, YouTubePlayer } from './players.js?v=2e4b8762ce';
-import { Media } from './media.js?v=2e4b8762ce';
-import { wireWordInputs } from './words-ui.js?v=2e4b8762ce';
-import { Menu, bindContextMenu } from './menu.js?v=2e4b8762ce';
-import { CodeCreator, CodeJoiner } from '../core/pairing.js?v=2e4b8762ce';
-import { DEFAULT_BROKERS } from '../core/relay.js?v=2e4b8762ce';
-import { MAX_MEMBERS } from '../core/mesh.js?v=2e4b8762ce';
-import { STUN_SERVERS, buildIceServers, parseTurn } from '../core/rtc.js?v=2e4b8762ce';
-import { probeAll } from '../core/stun.js?v=2e4b8762ce';
-import { correction, hasEnded, positionAt, joinView, pressIntent } from '../core/sync.js?v=2e4b8762ce';
-import { message as extMessage, readMessage as readExtMessage, stateForPlayer } from '../core/extsync.js?v=2e4b8762ce';
-import { cueText, parseSubtitles } from '../core/subtitles.js?v=2e4b8762ce';
-import { qualityText, streamQuality } from '../core/quality.js?v=2e4b8762ce';
-import { parseYouTube } from '../core/youtube.js?v=2e4b8762ce';
-import { quickHash, formatSize } from '../core/filehash.js?v=2e4b8762ce';
-import { REACTIONS, formatTime, splitTimes } from '../core/chat.js?v=2e4b8762ce';
-import { NOISE_MODES, duckStep } from '../core/voice.js?v=2e4b8762ce';
-import { cleanName, colorFor, initials } from '../core/people.js?v=2e4b8762ce';
-import { randomId } from '../core/crypto.js?v=2e4b8762ce';
-import { WORD_COUNT, resolvePhrase, wordsFromLink, wordsLink } from '../core/words.js?v=2e4b8762ce';
-import { encodeQR, qrSvg } from '../core/qr.js?v=2e4b8762ce';
-import { VERSION } from '../core/version.js?v=2e4b8762ce';
+import { translate, pickLang, LANGS, HTML_LANG, LANG_NAMES } from './i18n.js?v=8d18b76429';
+import { wireControls } from './controls.js?v=8d18b76429';
+import { Room } from './room.js?v=8d18b76429';
+import { FilePlayer, ScreenView, YouTubePlayer } from './players.js?v=8d18b76429';
+import { Media } from './media.js?v=8d18b76429';
+import { wireWordInputs } from './words-ui.js?v=8d18b76429';
+import { Menu, bindContextMenu } from './menu.js?v=8d18b76429';
+import { CodeCreator, CodeJoiner } from '../core/pairing.js?v=8d18b76429';
+import { DEFAULT_BROKERS } from '../core/relay.js?v=8d18b76429';
+import { MAX_MEMBERS } from '../core/mesh.js?v=8d18b76429';
+import { STUN_SERVERS, buildIceServers, parseTurn } from '../core/rtc.js?v=8d18b76429';
+import { probeAll } from '../core/stun.js?v=8d18b76429';
+import { correction, hasEnded, positionAt, joinView, pressIntent } from '../core/sync.js?v=8d18b76429';
+import { message as extMessage, readMessage as readExtMessage, stateForPlayer } from '../core/extsync.js?v=8d18b76429';
+import { cueText, parseSubtitles } from '../core/subtitles.js?v=8d18b76429';
+import { qualityText, streamQuality } from '../core/quality.js?v=8d18b76429';
+import { parseYouTube } from '../core/youtube.js?v=8d18b76429';
+import { quickHash, formatSize } from '../core/filehash.js?v=8d18b76429';
+import { REACTIONS, formatTime, splitTimes } from '../core/chat.js?v=8d18b76429';
+import { NOISE_MODES, duckStep } from '../core/voice.js?v=8d18b76429';
+import { cleanName, colorFor, initials } from '../core/people.js?v=8d18b76429';
+import { randomId } from '../core/crypto.js?v=8d18b76429';
+import { WORD_COUNT, resolvePhrase, wordsFromLink, wordsLink } from '../core/words.js?v=8d18b76429';
+import { encodeQR, qrSvg } from '../core/qr.js?v=8d18b76429';
+import { VERSION } from '../core/version.js?v=8d18b76429';
 
 // Storage
 

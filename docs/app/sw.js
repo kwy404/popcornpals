@@ -6,7 +6,7 @@
 // VERSION is the asset version stamped by scripts/sync-core.mjs. The pages ask
 // for scripts and styles with ?v=VERSION, so the cache name and the precached
 // URLs change with them.
-const VERSION = '2e4b8762ce';
+const VERSION = '8d18b76429';
 const CACHE = `popcornpals-app-${VERSION}`;
 const SHELL = [
   './',
