@@ -3,7 +3,11 @@
 // works under any folder (GitHub Pages serves it from /popcornpals/app/).
 // Pages are fetched from the network first and fall back to the cache.
 
-const CACHE = 'popcornpals-app-v3';
+// VERSION is the asset version stamped by scripts/sync-core.mjs. The pages ask
+// for scripts and styles with ?v=VERSION, so the cache name and the precached
+// URLs change with them.
+const VERSION = '2e4b8762ce';
+const CACHE = `popcornpals-app-${VERSION}`;
 const SHELL = [
   './',
   'index.html',
@@ -60,7 +64,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE);
-      await cache.addAll(SHELL);
+      await cache.addAll(SHELL.map((path) => (/\.(js|css)$/.test(path) ? `${path}?v=${VERSION}` : path)));
       await Promise.all(CDN.map((url) => cache.add(new Request(url, { mode: 'cors' })).catch(() => {})));
       await self.skipWaiting();
     })(),

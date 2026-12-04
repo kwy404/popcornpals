@@ -7,7 +7,7 @@
 // so each fits in a single code. Later renegotiation for voice and video uses
 // the "perfect negotiation" pattern over the ctl data channel.
 
-import { connectionFingerprint } from './crypto.js';
+import { connectionFingerprint } from './crypto.js?v=2e4b8762ce';
 
 /** Public STUN servers, in the order they are tried. */
 export const STUN_SERVERS = ['stun:stun.cloudflare.com:3478', 'stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'];

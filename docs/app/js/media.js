@@ -5,8 +5,8 @@
 // worklet from core/dsp.js. Remote voices play in hidden audio elements; a
 // small analyser per voice tells the people list who is talking.
 
-import { Emitter } from '../core/emitter.js';
-import { micConstraints, usesWorklet } from '../core/voice.js';
+import { Emitter } from '../core/emitter.js?v=2e4b8762ce';
+import { micConstraints, usesWorklet } from '../core/voice.js?v=2e4b8762ce';
 
 export class Media extends Emitter {
   constructor(sink) {
@@ -136,7 +136,7 @@ export class Media extends Emitter {
     if (!usesWorklet(this.noiseMode) || typeof AudioWorkletNode === 'undefined') return { stream: raw, chain: null };
     try {
       this.ctx ??= new AudioContext();
-      this.workletReady ??= this.ctx.audioWorklet.addModule(new URL('./denoise-worklet.js', import.meta.url));
+      this.workletReady ??= this.ctx.audioWorklet.addModule(new URL('./denoise-worklet.js?v=2e4b8762ce', import.meta.url));
       await this.workletReady;
       const src = this.ctx.createMediaStreamSource(raw);
       const node = new AudioWorkletNode(this.ctx, 'popcornpals-denoise', { processorOptions: { sensitivity: 0.5 } });

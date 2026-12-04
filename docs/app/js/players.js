@@ -3,9 +3,9 @@
 // setRate(). Events: 'duration', 'ended', 'user' (someone used the player's
 // own controls, YouTube only) and 'error'.
 
-import { Emitter } from '../core/emitter.js';
-import { EchoGuard, snapRate } from '../core/sync.js';
-import { YT_RATES } from '../core/youtube.js';
+import { Emitter } from '../core/emitter.js?v=2e4b8762ce';
+import { EchoGuard, snapRate } from '../core/sync.js?v=2e4b8762ce';
+import { YT_RATES } from '../core/youtube.js?v=2e4b8762ce';
 
 /** A local video file in a plain video element, with our own controls. */
 export class FilePlayer extends Emitter {

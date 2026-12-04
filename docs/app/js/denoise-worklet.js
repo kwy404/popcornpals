@@ -1,6 +1,6 @@
 // AudioWorklet that cleans the outgoing microphone before it reaches the
 // peer connections ("Strong" noise suppression, see core/dsp.js).
-import { NoiseSuppressor } from '../core/dsp.js';
+import { NoiseSuppressor } from '../core/dsp.js?v=2e4b8762ce';
 
 class Denoise extends AudioWorkletProcessor {
   constructor(options) {

@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { boothArt, closedArt, finaleArt, lot, parkedArt, phoneArt, privacyArt, scaffold, sky, speakerArt } from './art.mjs';
 import { GLYPHFOX_VERSION, glyphSymbols, ic } from './glyphs.mjs';
+import { assetVersion } from '../asset-version.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const read = (rel) => readFileSync(join(root, rel), 'utf8');
@@ -18,6 +19,8 @@ const NAMES = { en: 'English', pt: 'Português', es: 'Español', ja: '日本語'
 const MONSOON = 'https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css';
 const VOODOO = 'https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js';
 const LASTMOD = '2026-12-04';
+// Pages ask for their scripts and stylesheets with ?v=<hash of the sources>.
+const V = assetVersion();
 
 const strings = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(read(`scripts/site/i18n/${l}.json`))]));
 const ext = JSON.parse(read('docs/extension/latest.json'));
@@ -79,12 +82,12 @@ ${alt}
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}fonts/righteous-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${base}fonts/fonts.css">
-${lang === 'ja' ? `<link rel="stylesheet" href="${base}fonts/ja/mochiy-pop-one.css">\n` : ''}<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="${base}fonts/fonts.css?v=${V}">
+${lang === 'ja' ? `<link rel="stylesheet" href="${base}fonts/ja/mochiy-pop-one.css?v=${V}">\n` : ''}<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="${MONSOON}">
-<link rel="stylesheet" href="${base}site/site.css">
+<link rel="stylesheet" href="${base}site/site.css?v=${V}">
 <script src="${VOODOO}" data-manual defer></script>
-<script type="module" src="${base}site/site.js"></script>
+<script type="module" src="${base}site/site.js?v=${V}"></script>
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>`;
 }

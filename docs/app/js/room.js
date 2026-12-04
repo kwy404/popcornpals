@@ -2,15 +2,15 @@
 // state (owned by the host, see core/sync.js), the clock offset to the host,
 // chat, reactions, statuses and the pairing confirmation for new guests.
 
-import { Emitter } from '../core/emitter.js';
-import { Mesh } from '../core/mesh.js';
-import { RtcLink } from '../core/rtc.js';
-import { ClockSync, applyIntent, initialState, isNewer, positionAt, takeOver } from '../core/sync.js';
-import { randomId, sdpFingerprints } from '../core/crypto.js';
-import { confirmWords } from '../core/words.js';
-import { REACTIONS, RateLimit, addMessage, cleanMessage, toggleReaction } from '../core/chat.js';
-import { cleanName } from '../core/people.js';
-import { cleanCues } from '../core/subtitles.js';
+import { Emitter } from '../core/emitter.js?v=2e4b8762ce';
+import { Mesh } from '../core/mesh.js?v=2e4b8762ce';
+import { RtcLink } from '../core/rtc.js?v=2e4b8762ce';
+import { ClockSync, applyIntent, initialState, isNewer, positionAt, takeOver } from '../core/sync.js?v=2e4b8762ce';
+import { randomId, sdpFingerprints } from '../core/crypto.js?v=2e4b8762ce';
+import { confirmWords } from '../core/words.js?v=2e4b8762ce';
+import { REACTIONS, RateLimit, addMessage, cleanMessage, toggleReaction } from '../core/chat.js?v=2e4b8762ce';
+import { cleanName } from '../core/people.js?v=2e4b8762ce';
+import { cleanCues } from '../core/subtitles.js?v=2e4b8762ce';
 
 const STATUSES = new Set(['idle', 'watching', 'paused', 'buffering', 'loading', 'needs-file', 'mismatch', 'blocked', 'sharing', 'screen', 'streaming', 'ext-missing']);
 const SUB_CHUNK = 250;
