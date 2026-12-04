@@ -2,6 +2,32 @@
 
 All notable changes to popcornpals are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-04
+
+### Added
+
+- A new website: a 1950s drive-in at dusk, where every friend watches from their own car facing one screen. Hand drawn SVG art, a hang tag that flips between the invite words and the check in words, a snack bar board of features, and roadside signs for the extension install. Light and dark themes, in English, Portuguese, Spanish and Japanese, each at its own address with hreflang links, a sitemap, structured data and a social card per language.
+- The app in Spanish and Japanese. On the first visit the browser language picks among all four.
+- Custom controls in the app instead of browser defaults: listboxes for the language and for the microphone, camera and speaker pickers, a slider for the seek bar, a switch for ducking, a menu for the playback speed, and a suggestion list for the six word boxes. All of them work with the keyboard and a screen reader.
+- `npm run site`, `npm run site:check` and `npm run site:og` build the website, check it and its translations (a missing or broken string fails the check), and render the social cards.
+- README translations in Spanish and Japanese.
+- Node 24 in the CI matrix.
+
+### Changed
+
+- Monsoon CSS 0.2.1 and Voodoo.js 1.1.1 in the app and the website. Icons on the website come from glyphfox.
+- Fonts are served from the site itself instead of a font service.
+- CI uses actions/checkout and actions/setup-node v7, which run on the current Node runtime and clear the deprecation warnings.
+- The website reads the extension version, size and SHA-256 from `docs/extension/latest.json` when it is built, instead of the extension build editing the page.
+
+### Fixed
+
+- The STUN servers in the settings showed a raw template instead of their addresses.
+- The selected choice in the settings rows (language, look, noise suppression) was not highlighted.
+- The seek bar thumb follows the pointer while dragging instead of waiting for the release.
+- The default host name follows the app language.
+- Message times use the clock format of the app language.
+
 ## [0.1.0] - 2026-10-16
 
 ### Added
