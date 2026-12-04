@@ -81,6 +81,15 @@ const evalApp = (p, fn, arg) => p.page.evaluate(fn, arg);
 const shot = async (p, file) => shots && p.page.screenshot({ path: join(shots, file) });
 const idOf = (p) => evalApp(p, () => window.popcornpals.app.room.self.id);
 
+// The seek bar is a custom role="slider": click on it at the time to seek to.
+async function scrubTo(page, sec) {
+  const bar = page.locator('#scrub');
+  await bar.scrollIntoViewIfNeeded();
+  const box = await bar.boundingBox();
+  const max = Number(await bar.getAttribute('data-max'));
+  await page.mouse.click(box.x + box.width * Math.min(1, sec / max), box.y + box.height / 2);
+}
+
 async function waitFor(p, fn, arg, timeout = 60000) {
   try {
     await p.page.waitForFunction(fn, arg, { timeout, polling: 200 });
@@ -360,7 +369,7 @@ try {
   await bia.page.click('#play');
   await waitFor(ana, () => document.getElementById('file-video').paused);
   log('Bia paused the stream and Ana\'s player paused');
-  await bia.page.locator('#scrub').fill('15');
+  await scrubTo(bia.page, 15);
   await waitFor(ana, () => Math.abs(document.getElementById('file-video').currentTime - 15) < 0.5);
   log(`Bia seeked to 15 s and Ana's player is at ${(await hostVideo(ana)).pos.toFixed(2)} s`);
   await bia.page.click('#play');
@@ -441,7 +450,7 @@ try {
   await inSync([ana, bia, caio], 'paused by Bia', { playing: false });
 
   // Seek from another guest
-  await caio.page.locator('#scrub').fill('20');
+  await scrubTo(caio.page, 20);
   await inSync([ana, bia, caio], 'seeked by Caio to 20 s', { playing: false, near: 20 });
 
   // Resume
@@ -526,10 +535,16 @@ try {
 
   // Device pickers: switch Ana's microphone while she is talking
   await evalApp(ana, () => window.popcornpals.actions.openSettings());
-  await waitFor(ana, () => document.querySelectorAll('#dev-mic option').length > 1 && document.querySelectorAll('#dev-cam option').length > 1);
-  const mics = await ana.page.$$eval('#dev-mic option', (els) => els.map((e) => e.value).filter(Boolean));
+  await waitFor(ana, () => document.querySelectorAll('#dev-mic-list [role="option"]').length > 1 && document.querySelectorAll('#dev-cam-list [role="option"]').length > 1);
+  const mics = await ana.page.$$eval('#dev-mic-list [role="option"]', (els) => els.map((e) => e.dataset.value).filter(Boolean));
   const pickMic = mics[mics.length - 1];
-  await ana.page.selectOption('#dev-mic', pickMic);
+  // The picker is a custom listbox: open it and take the last microphone with the keyboard.
+  await ana.page.focus('#dev-mic');
+  await ana.page.keyboard.press('ArrowDown');
+  ok(await ana.page.getAttribute('#dev-mic', 'aria-expanded') === 'true', 'ArrowDown opens the microphone listbox');
+  await ana.page.keyboard.press('End');
+  await ana.page.keyboard.press('Enter');
+  ok(await ana.page.getAttribute('#dev-mic', 'aria-expanded') === 'false', 'Enter picks the option and closes the listbox');
   await waitFor(ana, (id) => window.popcornpals.app.media.mic?.raw.getAudioTracks()[0].getSettings().deviceId === id, pickMic);
   await audioFlows(bia, ids.ana, 'Bia still hears Ana on the other microphone');
   await shot(ana, 'settings-devices.png');

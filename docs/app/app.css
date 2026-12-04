@@ -638,8 +638,7 @@ body.app {
 .ctl-play { background: var(--primary); color: var(--primary-foreground); }
 .ctl-play:hover:not(:disabled) { background: color-mix(in oklab, var(--primary) 85%, var(--background)); }
 .time { font-size: 0.8125rem; font-variant-numeric: tabular-nums; padding: 0 4px; white-space: nowrap; }
-.scrub { flex: 1; min-width: 60px; accent-color: var(--accent); }
-.rate { width: auto; border-radius: 999px; }
+.scrub { flex: 1; min-width: 60px; }
 .now-title { display: inline-flex; align-items: center; gap: 8px; padding-left: 10px; font-size: 0.875rem; }
 .now-playing { margin: 10px 4px 0; font-size: 0.875rem; overflow-wrap: anywhere; }
 
@@ -988,3 +987,63 @@ body.app {
 .theater, .person, .chat-msg { -webkit-touch-callout: none; }
 .person:focus-visible, .chat-msg:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .person.local-muted .p-status { color: var(--rose); }
+
+/* Custom controls (js/controls.js): no browser default select, range,
+   checkbox or autocomplete list anywhere in the app. */
+.pp-select { position: relative; display: inline-flex; }
+.pp-select-btn { appearance: none; display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 38px; padding: 0 12px 0 14px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--foreground); font: inherit; font-size: 0.875rem; cursor: pointer; max-width: 100%; text-align: left; }
+.pp-select-btn > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-select-btn:hover:not(:disabled) { border-color: var(--rose); }
+.pp-select-btn:focus-visible, .pp-select.is-open > .pp-select-btn { outline: 2px solid var(--ring); outline-offset: 1px; }
+.pp-select-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.pp-select-sm { min-height: 32px; border-radius: 999px; font-size: 0.8125rem; }
+.pp-chev { width: 8px; height: 8px; flex: none; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s var(--ease); opacity: 0.7; }
+.pp-select.is-open .pp-chev { transform: translateY(2px) rotate(225deg); }
+.pp-select-list { position: absolute; z-index: 80; top: calc(100% + 6px); left: 0; min-width: 100%; max-height: 260px; overflow-y: auto; margin: 0; padding: 5px; list-style: none; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.45); scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.pp-select-list[hidden] { display: none; }
+.pp-select-up .pp-select-list { top: auto; bottom: calc(100% + 6px); }
+.pp-select-lang .pp-select-list { left: auto; right: 0; min-width: 170px; }
+.pp-select-list [role='option'] { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; font-size: 0.875rem; cursor: pointer; white-space: nowrap; color: var(--foreground); }
+.pp-select-list [role='option']:hover, .pp-select-list [role='option'].is-active { background: color-mix(in oklab, var(--rose) 22%, transparent); }
+.pp-select-list [aria-selected='true'] { font-weight: 600; }
+.pp-opt-tick { width: 16px; height: 16px; opacity: 0; color: var(--rose); }
+[aria-selected='true'] > .pp-opt-tick { opacity: 1; }
+.dev-select { flex: 1 1 200px; max-width: min(100%, 300px); }
+.dev-select .pp-select-btn { width: 100%; }
+.dev-select .pp-select-list { white-space: normal; }
+.dev-select [role='option'] { white-space: normal; }
+.pp-lang-btn { width: auto; padding: 0 10px; gap: 4px; }
+
+.pp-slider { position: relative; height: 28px; display: flex; align-items: center; cursor: pointer; touch-action: none; border-radius: 999px; --p: 0%; }
+.pp-slider:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.pp-slider[aria-disabled='true'] { opacity: 0.4; cursor: not-allowed; }
+.pp-slider-track { position: relative; width: 100%; height: 5px; border-radius: 999px; background: var(--border-strong); overflow: hidden; }
+.pp-slider-fill { position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--rose); border-radius: inherit; }
+.pp-slider-thumb { position: absolute; left: var(--p); top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--foreground); box-shadow: 0 0 0 3px color-mix(in oklab, var(--rose) 45%, transparent); transition: transform 0.15s var(--ease); }
+.pp-slider:hover .pp-slider-thumb, .pp-slider.is-dragging .pp-slider-thumb { transform: scale(1.2); }
+
+.pp-switch { appearance: none; flex: none; position: relative; width: 44px; height: 26px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-3); cursor: pointer; padding: 0; transition: background 0.2s var(--ease); }
+.pp-switch-thumb { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--foreground); transition: transform 0.2s var(--ease); }
+.pp-switch[aria-checked='true'] { background: var(--accent); border-color: transparent; }
+.pp-switch[aria-checked='true'] .pp-switch-thumb { transform: translateX(18px); background: #fff; }
+.pp-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pp-switch, .pp-switch-thumb, .pp-chev, .pp-slider-thumb { transition: none; } }
+
+.pp-suggest { position: fixed; z-index: 90; margin: 0; padding: 4px; list-style: none; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 14px 30px -10px rgb(0 0 0 / 0.45); }
+.pp-suggest[hidden] { display: none; }
+.pp-suggest [role='option'] { padding: 6px 10px; border-radius: 7px; font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.875rem; cursor: pointer; }
+.pp-suggest [role='option']:hover, .pp-suggest [aria-selected='true'] { background: color-mix(in oklab, var(--rose) 22%, transparent); }
+
+/* custom scrollbars */
+.app { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.app ::-webkit-scrollbar { width: 10px; height: 10px; }
+.app ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+.app ::-webkit-scrollbar-track { background: transparent; }
+
+/* Segmented rows are buttons with aria-pressed, not radio inputs, so they
+   carry the selected look of Monsoon's checked item themselves. */
+.segmented-item[aria-pressed='true'] {
+  background-color: var(--seg-thumb);
+  color: var(--foreground);
+  box-shadow: var(--m-shadow-sm), 0 0 0 var(--m-border-width) color-mix(in oklab, var(--border) 70%, transparent);
+}

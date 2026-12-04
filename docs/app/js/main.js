@@ -3,7 +3,8 @@
 // the room, the players, voice and screen share, and the sync loop that keeps
 // this screen on the room's clock.
 
-import { translate, pickLang } from './i18n.js';
+import { translate, pickLang, LANGS, HTML_LANG, LANG_NAMES } from './i18n.js';
+import { wireControls } from './controls.js';
 import { Room } from './room.js';
 import { FilePlayer, ScreenView, YouTubePlayer } from './players.js';
 import { Media } from './media.js';
@@ -24,7 +25,6 @@ import { REACTIONS, formatTime, splitTimes } from '../core/chat.js';
 import { NOISE_MODES, duckStep } from '../core/voice.js';
 import { cleanName, colorFor, initials } from '../core/people.js';
 import { randomId } from '../core/crypto.js';
-import { WORDLIST } from '../core/wordlist.js';
 import { WORD_COUNT, resolvePhrase, wordsFromLink, wordsLink } from '../core/words.js';
 import { encodeQR, qrSvg } from '../core/qr.js';
 import { VERSION } from '../core/version.js';
@@ -165,15 +165,24 @@ function toast(text, kind = 'info', ms = 3800) {
 
 const actions = {
   setLang(lang) {
-    S.lang = lang === 'pt' ? 'pt' : 'en';
+    S.lang = LANGS.includes(lang) ? lang : 'en';
     store.set('lang', S.lang);
-    document.documentElement.lang = S.lang === 'pt' ? 'pt-BR' : 'en';
+    document.documentElement.lang = HTML_LANG[S.lang];
     renderAll();
+  },
+  /** The name of the current language, in that language. */
+  langName() {
+    return LANG_NAMES[S.lang];
+  },
+  /** The label of the chosen microphone, camera or speaker, or "Default". */
+  deviceLabel(kind) {
+    const id = S.devices[`${kind}Id`];
+    return (id && S.devices[kind].find((d) => d.id === id)?.label) || t('settings.default');
   },
 
   // Lobby
   startRoom() {
-    S.name = cleanName(S.name, S.lang === 'pt' ? 'Anfitrião' : 'Host');
+    S.name = cleanName(S.name, t('people.hostName'));
     store.set('name', S.name);
     enterRoom(new Room({ self: { id: myId, name: S.name }, roomId: randomId(8), host: true, iceServers }));
   },
@@ -306,6 +315,7 @@ const actions = {
   },
   scrubbing(v) {
     S.media.dragging = true;
+    S.media.scrub = Number(v);
     S.media.posText = fmtTime(Number(v));
   },
   setRate(v) {
@@ -1500,7 +1510,7 @@ function renderChat(fromEvent) {
     reply: m.re && byId.get(m.re) ? { name: nameOf(byId.get(m.re).from), text: byId.get(m.re).text.slice(0, 90) } : null,
     vt: Number.isFinite(m.vt) ? m.vt : null,
     vtLabel: Number.isFinite(m.vt) ? formatTime(m.vt) : '',
-    time: new Date(m.ts).toLocaleTimeString(S.lang === 'pt' ? 'pt-BR' : 'en', { hour: '2-digit', minute: '2-digit' }),
+    time: new Date(m.ts).toLocaleTimeString(HTML_LANG[S.lang], { hour: '2-digit', minute: '2-digit' }),
     mine: m.from === myId,
     reactions: REACTIONS.filter((r) => m.reactions[r]?.length).map((r) => ({ r, n: m.reactions[r].length, mine: m.reactions[r].includes(myId) })),
   }));
@@ -1545,11 +1555,10 @@ function boot() {
   S = V.store('pp', { ...initial, ...actions });
   V.config.globals.t = (key, vars) => translate(S.lang, key, vars);
   V.data({ S });
-  document.documentElement.lang = S.lang === 'pt' ? 'pt-BR' : 'en';
+  document.documentElement.lang = HTML_LANG[S.lang];
   V.start();
 
-  const dl = $('bip39');
-  dl.append(...WORDLIST.map((w) => Object.assign(document.createElement('option'), { value: w })));
+  wireControls(document);
   bindContextMenu(document, menu, resolveMenu);
   wireWordInputs(document, {
     onComplete(prefix, how) {

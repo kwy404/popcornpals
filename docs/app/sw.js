@@ -3,7 +3,7 @@
 // works under any folder (GitHub Pages serves it from /popcornpals/app/).
 // Pages are fetched from the network first and fall back to the cache.
 
-const CACHE = 'popcornpals-app-v2';
+const CACHE = 'popcornpals-app-v3';
 const SHELL = [
   './',
   'index.html',
@@ -20,6 +20,7 @@ const SHELL = [
   'js/players.js',
   'js/media.js',
   'js/words-ui.js',
+  'js/controls.js',
   'js/menu.js',
   'js/denoise-worklet.js',
   'core/bytes.js',

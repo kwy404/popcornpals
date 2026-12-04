@@ -57,6 +57,15 @@ async function person(name) {
   return { name, page, context };
 }
 
+// The seek bar is a custom role="slider": click on it at the time to seek to.
+async function scrubTo(page, sec) {
+  const bar = page.locator('#scrub');
+  await bar.scrollIntoViewIfNeeded();
+  const box = await bar.boundingBox();
+  const max = Number(await bar.getAttribute('data-max'));
+  await page.mouse.click(box.x + box.width * Math.min(1, sec / max), box.y + box.height / 2);
+}
+
 async function waitFor(p, fn, arg, label, timeout = 45000) {
   try {
     await p.page.waitForFunction(fn, arg, { timeout, polling: 250 });
@@ -131,10 +140,11 @@ try {
   await bia.page.click('#play');
   await inStep([ana, bia], 'Bia paused', { playing: false });
 
-  await bia.page.locator('#scrub').fill('60');
+  await scrubTo(bia.page, 60);
   await inStep([ana, bia], 'Bia seeked to 60 s', { playing: false, near: 60 });
 
-  await ana.page.selectOption('#rate', '1.5').catch(async () => ana.page.evaluate(() => window.popcornpals.actions.setRate(1.5)));
+  await ana.page.click('#rate');
+  await ana.page.click('#rate-list [role="option"][data-value="1.5"]');
   await ana.page.click('#play');
   await new Promise((r) => setTimeout(r, 4000));
   await inStep([ana, bia], 'Ana resumed at 1.5x', { playing: true, rate: 1.5 });

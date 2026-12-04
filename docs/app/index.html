@@ -14,9 +14,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
 <link rel="stylesheet" href="app.css">
-<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js" data-manual defer></script>
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
 <script type="module" src="js/main.js"></script>
 </head>
 <body class="app" :class="{ 'in-room': S.view === 'room' }" v-cloak>
@@ -29,7 +29,7 @@
   <header class="lobby-top">
     <a class="brand" href="../" :aria-label="t('brand.home')"><img src="favicon.svg" alt="" width="28" height="28"><span>popcornpals</span></a>
     <div class="top-tools">
-      <button type="button" class="icon-btn" @click="S.setLang(S.lang === 'en' ? 'pt' : 'en')" :aria-label="t('lang.switch')" :title="t('lang.switch')"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-globe"/></svg><span class="lang-code">{ S.lang === 'en' ? 'PT' : 'EN' }</span></button>
+      <div class="pp-select pp-select-lang" data-select id="lang-lobby-box" @pp-change="S.setLang($event.detail)"><button type="button" class="icon-btn pp-lang-btn" id="lang-lobby" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-lobby-list" :aria-label="t('lang.switch') + ': ' + S.langName()" :title="t('lang.switch')"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-globe"/></svg><span class="lang-code">{ S.lang.toUpperCase() }</span></button><ul class="pp-select-list" id="lang-lobby-list" role="listbox" :aria-label="t('lang.switch')" hidden><li role="option" data-value="en" lang="en" :aria-selected="S.lang === 'en' ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>English</li><li role="option" data-value="pt" lang="pt" :aria-selected="S.lang === 'pt' ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Português</li><li role="option" data-value="es" lang="es" :aria-selected="S.lang === 'es' ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Español</li><li role="option" data-value="ja" lang="ja" :aria-selected="S.lang === 'ja' ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>日本語</li></ul></div>
       <button type="button" class="icon-btn" v-theme-toggle :aria-label="t('theme.switch')" :title="t('theme.switch')"><svg class="ic ti-dark" aria-hidden="true"><use href="icons.svg#i-moon"/></svg><svg class="ic ti-light" aria-hidden="true"><use href="icons.svg#i-sun"/></svg></button>
       <button type="button" class="icon-btn" @click="S.openSettings()" :aria-label="t('settings.title')" :title="t('settings.title')"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-settings"/></svg></button>
     </div>
@@ -68,7 +68,7 @@
         <div class="word-grid" data-prefix="join-word">
           <div class="word-cell" v-for="(w, i) in S.join.words" :key="i">
             <label class="word-n" :for="'join-word-' + i">{ i + 1 }</label>
-            <input class="input word-field" :id="'join-word-' + i" type="text" list="bip39" autocomplete="off" autocapitalize="none" spellcheck="false" v-model="S.join.words[i]" :aria-label="t('words.n', { n: i + 1 })">
+            <input class="input word-field" :id="'join-word-' + i" type="text" role="combobox" aria-autocomplete="list" aria-controls="word-suggest" aria-expanded="false" autocomplete="off" autocapitalize="none" spellcheck="false" v-model="S.join.words[i]" :aria-label="t('words.n', { n: i + 1 })">
           </div>
         </div>
         <label class="field-label" for="join-name">{ t('lobby.name') }</label>
@@ -114,7 +114,7 @@
       <svg class="ic" aria-hidden="true" v-show="S.voice.camera"><use href="icons.svg#i-camera"/></svg>
       <svg class="ic" aria-hidden="true" v-show="!S.voice.camera"><use href="icons.svg#i-camera-off"/></svg>
     </button>
-    <button type="button" class="icon-btn hide-sm" @click="S.setLang(S.lang === 'en' ? 'pt' : 'en')" :aria-label="t('lang.switch')" :title="t('lang.switch')"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-globe"/></svg></button>
+    <div class="pp-select pp-select-lang hide-sm" data-select id="lang-room-box" @pp-change="S.setLang($event.detail)"><button type="button" class="icon-btn pp-lang-btn" id="lang-room" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-room-list" :aria-label="t('lang.switch') + ': ' + S.langName()" :title="t('lang.switch')"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-globe"/></svg><span class="lang-code">{ S.lang.toUpperCase() }</span></button><ul class="pp-select-list" id="lang-room-list" role="listbox" :aria-label="t('lang.switch')" hidden><li role="option" data-value="en" lang="en" :aria-selected="S.lang === 'en' ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>English</li><li role="option" data-value="pt" lang="pt" :aria-selected="S.lang === 'pt' ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Português</li><li role="option" data-value="es" lang="es" :aria-selected="S.lang === 'es' ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Español</li><li role="option" data-value="ja" lang="ja" :aria-selected="S.lang === 'ja' ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>日本語</li></ul></div>
     <button type="button" class="icon-btn hide-sm" v-theme-toggle :aria-label="t('theme.switch')" :title="t('theme.switch')"><svg class="ic ti-dark" aria-hidden="true"><use href="icons.svg#i-moon"/></svg><svg class="ic ti-light" aria-hidden="true"><use href="icons.svg#i-sun"/></svg></button>
     <button type="button" class="icon-btn" @click="S.openSettings()" :aria-label="t('settings.title')" :title="t('settings.title')"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-settings"/></svg></button>
     <button type="button" class="icon-btn" id="leave" @click="S.leave()" :aria-label="t('room.leave')" :title="t('room.leave')"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-leave"/></svg></button>
@@ -222,11 +222,9 @@
         <button type="button" class="ctl-btn hide-xs" @click="S.seekBy(-10)" :disabled="!S.room.canControl" :aria-label="t('ctl.back10')" :title="t('ctl.back10')"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-seek-back"/></svg></button>
         <button type="button" class="ctl-btn hide-xs" @click="S.seekBy(10)" :disabled="!S.room.canControl" :aria-label="t('ctl.fwd10')" :title="t('ctl.fwd10')"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-seek-forward"/></svg></button>
         <span class="time" id="time-now">{ S.media.posText }</span>
-        <input type="range" class="range scrub" id="scrub" min="0" step="0.1" :max="S.media.duration || 0" .value="S.media.scrub" :disabled="!S.room.canControl || !S.media.duration" :aria-label="t('ctl.seek')" @pointerdown="S.media.dragging = true" @input="S.scrubbing($event.target.value)" @change="S.seekTo($event.target.value)">
+        <div class="pp-slider scrub" id="scrub" data-slider role="slider" tabindex="0" data-min="0" data-step="5" data-big="30" :data-max="S.media.duration || 0" :aria-valuemin="0" :aria-valuemax="Math.round(S.media.duration || 0)" :aria-valuenow="Math.round(S.media.scrub || 0)" :aria-valuetext="S.media.posText + ' / ' + S.media.durText" :aria-disabled="!S.room.canControl || !S.media.duration ? 'true' : 'false'" :aria-label="t('ctl.seek')" :style="'--p:' + (S.media.duration ? Math.min(100, (S.media.scrub || 0) / S.media.duration * 100) : 0) + '%'" @pp-slide="S.scrubbing($event.detail)" @pp-commit="S.seekTo($event.detail)"><span class="pp-slider-track"><span class="pp-slider-fill"></span></span><span class="pp-slider-thumb"></span></div>
         <span class="time muted">{ S.media.durText }</span>
-        <select class="select select-sm rate" id="rate" :aria-label="t('ctl.rate')" :title="t('ctl.rate')" .value="String(S.media.rate)" @change="S.setRate($event.target.value)" :disabled="!S.room.canControl">
-          <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option>
-        </select>
+        <div class="pp-select pp-select-up rate-box" data-select id="rate-box" @pp-change="S.setRate($event.detail)"><button type="button" class="pp-select-btn pp-select-sm rate" id="rate" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="rate-list" :aria-label="t('ctl.rate') + ': ' + S.media.rate + 'x'" :title="t('ctl.rate')" :disabled="!S.room.canControl"><span>{ S.media.rate }x</span><span class="pp-chev" aria-hidden="true"></span></button><ul class="pp-select-list" id="rate-list" role="listbox" :aria-label="t('ctl.rate')" hidden><li role="option" data-value="0.5" :aria-selected="S.media.rate === 0.5 ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>0.5x</li><li role="option" data-value="0.75" :aria-selected="S.media.rate === 0.75 ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>0.75x</li><li role="option" data-value="1" :aria-selected="S.media.rate === 1 ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>1x</li><li role="option" data-value="1.25" :aria-selected="S.media.rate === 1.25 ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>1.25x</li><li role="option" data-value="1.5" :aria-selected="S.media.rate === 1.5 ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>1.5x</li><li role="option" data-value="2" :aria-selected="S.media.rate === 2 ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>2x</li></ul></div>
         <span class="sync-chip" :class="'sync-' + S.media.syncLevel" :title="t('sync.title')" id="sync-chip"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-sync"/></svg><span class="hide-xs">{ S.media.syncText }</span></span>
         <span class="sync-chip quality-chip" id="quality-chip" v-show="S.media.quality" :class="'q-' + S.media.qualityLevel" :title="t('quality.title')"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-signal"/></svg><span class="hide-sm">{ S.media.quality }</span></span>
         <button type="button" class="ctl-btn" id="subs" v-show="S.media.kind !== 'ext'" @click="S.subsButton()" :aria-pressed="S.media.subs && S.media.showSubs ? 'true' : 'false'" :aria-label="S.media.subs ? (S.media.showSubs ? t('subs.hide') : t('subs.show')) : t('subs.add')" :title="S.media.subs ? (S.media.showSubs ? t('subs.hide') : t('subs.show')) : t('subs.add')"><span class="cc" aria-hidden="true">CC</span></button>
@@ -381,7 +379,7 @@
       <div class="word-grid" data-prefix="confirm-word" :class="{ 'is-wrong': S.invite.wrong }">
         <div class="word-cell" v-for="(w, i) in S.invite.typed" :key="i">
           <label class="word-n" :for="'confirm-word-' + i">{ i + 1 }</label>
-          <input class="input word-field" :id="'confirm-word-' + i" type="text" list="bip39" autocomplete="off" autocapitalize="none" spellcheck="false" v-model="S.invite.typed[i]" :aria-label="t('words.n', { n: i + 1 })">
+          <input class="input word-field" :id="'confirm-word-' + i" type="text" role="combobox" aria-autocomplete="list" aria-controls="word-suggest" aria-expanded="false" autocomplete="off" autocapitalize="none" spellcheck="false" v-model="S.invite.typed[i]" :aria-label="t('words.n', { n: i + 1 })">
         </div>
       </div>
       <p class="form-error" role="alert" v-show="S.invite.error">{ S.invite.error }</p>
@@ -477,8 +475,10 @@
     <div class="set-row">
       <span>{ t('settings.lang') }</span>
       <div class="segmented segmented-sm" role="group" :aria-label="t('settings.lang')">
-        <button type="button" class="segmented-item" :aria-pressed="S.lang === 'en' ? 'true' : 'false'" @click="S.setLang('en')">English</button>
-        <button type="button" class="segmented-item" :aria-pressed="S.lang === 'pt' ? 'true' : 'false'" @click="S.setLang('pt')">Português</button>
+        <button type="button" class="segmented-item" lang="en" :aria-pressed="S.lang === 'en' ? 'true' : 'false'" @click="S.setLang('en')">English</button>
+        <button type="button" class="segmented-item" lang="pt" :aria-pressed="S.lang === 'pt' ? 'true' : 'false'" @click="S.setLang('pt')">Português</button>
+        <button type="button" class="segmented-item" lang="es" :aria-pressed="S.lang === 'es' ? 'true' : 'false'" @click="S.setLang('es')">Español</button>
+        <button type="button" class="segmented-item" lang="ja" :aria-pressed="S.lang === 'ja' ? 'true' : 'false'" @click="S.setLang('ja')">日本語</button>
       </div>
     </div>
     <div class="set-row">
@@ -490,25 +490,16 @@
     </div>
     <h3 class="set-h">{ t('settings.voice') }</h3>
     <div class="set-row set-device">
-      <label for="dev-mic">{ t('settings.mic') }</label>
-      <select class="select select-sm" id="dev-mic" @change="S.setDevice('mic', $event.target.value)">
-        <option value="">{ t('settings.default') }</option>
-        <option v-for="d in S.devices.mic" :key="d.id" :value="d.id" :selected="d.id === S.devices.micId">{ d.label }</option>
-      </select>
+      <label for="dev-mic" id="dev-mic-label">{ t('settings.mic') }</label>
+      <div class="pp-select dev-select" data-select id="dev-mic-box" @pp-change="S.setDevice('mic', $event.detail)"><button type="button" class="pp-select-btn pp-select-sm" id="dev-mic" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="dev-mic-list" aria-labelledby="dev-mic-label dev-mic"><span>{ S.deviceLabel('mic') }</span><span class="pp-chev" aria-hidden="true"></span></button><ul class="pp-select-list" id="dev-mic-list" role="listbox" aria-labelledby="dev-mic-label" hidden><li role="option" data-value="" :aria-selected="!S.devices.micId ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>{ t('settings.default') }</li><li role="option" v-for="d in S.devices.mic" :key="d.id" :data-value="d.id" :aria-selected="d.id === S.devices.micId ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>{ d.label }</li></ul></div>
     </div>
     <div class="set-row set-device">
-      <label for="dev-cam">{ t('settings.cam') }</label>
-      <select class="select select-sm" id="dev-cam" @change="S.setDevice('cam', $event.target.value)">
-        <option value="">{ t('settings.default') }</option>
-        <option v-for="d in S.devices.cam" :key="d.id" :value="d.id" :selected="d.id === S.devices.camId">{ d.label }</option>
-      </select>
+      <label for="dev-cam" id="dev-cam-label">{ t('settings.cam') }</label>
+      <div class="pp-select dev-select" data-select id="dev-cam-box" @pp-change="S.setDevice('cam', $event.detail)"><button type="button" class="pp-select-btn pp-select-sm" id="dev-cam" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="dev-cam-list" aria-labelledby="dev-cam-label dev-cam"><span>{ S.deviceLabel('cam') }</span><span class="pp-chev" aria-hidden="true"></span></button><ul class="pp-select-list" id="dev-cam-list" role="listbox" aria-labelledby="dev-cam-label" hidden><li role="option" data-value="" :aria-selected="!S.devices.camId ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>{ t('settings.default') }</li><li role="option" v-for="d in S.devices.cam" :key="d.id" :data-value="d.id" :aria-selected="d.id === S.devices.camId ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>{ d.label }</li></ul></div>
     </div>
     <div class="set-row set-device">
-      <label for="dev-out">{ t('settings.speaker') }</label>
-      <select class="select select-sm" id="dev-out" @change="S.setDevice('out', $event.target.value)" :disabled="!S.devices.canOutput">
-        <option value="">{ t('settings.default') }</option>
-        <option v-for="d in S.devices.out" :key="d.id" :value="d.id" :selected="d.id === S.devices.outId">{ d.label }</option>
-      </select>
+      <label for="dev-out" id="dev-out-label">{ t('settings.speaker') }</label>
+      <div class="pp-select dev-select" data-select id="dev-out-box" @pp-change="S.setDevice('out', $event.detail)"><button type="button" class="pp-select-btn pp-select-sm" id="dev-out" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="dev-out-list" aria-labelledby="dev-out-label dev-out" :disabled="!S.devices.canOutput"><span>{ S.deviceLabel('out') }</span><span class="pp-chev" aria-hidden="true"></span></button><ul class="pp-select-list" id="dev-out-list" role="listbox" aria-labelledby="dev-out-label" hidden><li role="option" data-value="" :aria-selected="!S.devices.outId ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>{ t('settings.default') }</li><li role="option" v-for="d in S.devices.out" :key="d.id" :data-value="d.id" :aria-selected="d.id === S.devices.outId ? 'true' : 'false'"><svg class="ic pp-opt-tick" aria-hidden="true"><use href="icons.svg#i-check"/></svg>{ d.label }</li></ul></div>
     </div>
     <p class="muted small" v-show="!S.devices.canOutput">{ t('settings.speakerNone') }</p>
     <p class="muted small" v-show="S.devices.unnamed">{ t('settings.devicesHint') }</p>
@@ -521,10 +512,10 @@
       </div>
     </div>
     <p class="muted small">{ t('noise.hint') }</p>
-    <label class="set-row set-check" for="duck"><span>{ t('settings.duck') }<span class="muted small set-sub">{ t('settings.duckHint') }</span></span><input type="checkbox" class="toggle" id="duck" :checked="S.voice.duck" @change="S.setDuck($event.target.checked)"></label>
+    <div class="set-row set-check"><span id="duck-label">{ t('settings.duck') }<span class="muted small set-sub" id="duck-hint">{ t('settings.duckHint') }</span></span><button type="button" class="pp-switch" id="duck" role="switch" :aria-checked="S.voice.duck ? 'true' : 'false'" aria-labelledby="duck-label" @click="S.setDuck(!S.voice.duck)"><span class="pp-switch-thumb"></span></button></div>
     <h3 class="set-h">{ t('settings.network') }</h3>
     <ul class="stun-list">
-      <li v-for="s in S.settings.stun" :key="s.url"><span class="dot" :class="s.ok === true ? 'ok' : s.ok === false ? 'bad' : ''" aria-hidden="true"></span><code>{ s.url }</code><span class="muted small">{ s.ok === true ? t('stun.ok') : s.ok === false ? t('stun.bad') : t('stun.checking') }</span></li>
+      <li v-for="s in S.settings.stun" :key="s.url"><span class="dot" :class="s.ok === true ? 'ok' : s.ok === false ? 'bad' : ''" aria-hidden="true"></span><code v-text="s.url"></code><span class="muted small">{ s.ok === true ? t('stun.ok') : s.ok === false ? t('stun.bad') : t('stun.checking') }</span></li>
     </ul>
     <p class="muted small">{ t('settings.stunNote') }</p>
     <form class="turn-form" @submit.prevent="S.saveTurn()">
@@ -556,7 +547,7 @@
 <input type="file" id="subs-input" accept=".srt,.vtt,text/vtt" hidden>
 <div id="audio-sink" hidden v-ignore></div>
 <p id="ctx-hint" class="sr-only">{ t('ctx.hint') }</p>
-<datalist id="bip39"></datalist>
+<ul id="word-suggest" class="pp-suggest" role="listbox" :aria-label="t('words.suggest')" hidden></ul>
 <noscript><p class="noscript">popcornpals needs JavaScript: everything runs in your browser.</p></noscript>
 </body>
 </html>
