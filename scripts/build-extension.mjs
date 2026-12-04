@@ -4,7 +4,7 @@
 // 2. docs/extension/popcornpals-extension-<version>.zip: the extension folder,
 //    for the download button on the site, and docs/extension/latest.json with
 //    its version, size and SHA-256.
-// 3. The version, size and checksum shown on the landing page (docs/index.html).
+// The landing pages read latest.json when they are built (npm run site).
 // With --check it fails when any of these is out of date (used in CI). The
 // zip is deterministic (fixed dates, sorted names), so the check compares bytes.
 import { createHash } from 'node:crypto';
@@ -115,15 +115,6 @@ export function outputs() {
     [`docs/extension/${file}`]: bytes,
     'docs/extension/latest.json': Buffer.from(`${JSON.stringify(meta, null, 2)}\n`),
   };
-  if (existsSync('docs/index.html')) {
-    const kb = `${Math.round(meta.bytes / 1024)} KB`;
-    const html = readFileSync('docs/index.html', 'utf8')
-      .replace(/(data-ext="version">)[^<]*</g, `$1${version}<`)
-      .replace(/(data-ext="size">)[^<]*</g, `$1${kb}<`)
-      .replace(/(data-ext="sha256">)[^<]*</g, `$1${meta.sha256}<`)
-      .replace(/(data-ext="href" href=")[^"]*"/g, `$1extension/${file}"`);
-    out['docs/index.html'] = Buffer.from(html);
-  }
   return { meta, out };
 }
 

@@ -43,7 +43,6 @@ const jobs = [
   { out: 'docs/app/icons/maskable-512.png', size: [512, 512], html: () => svgPage('docs/app/icons/maskable.svg') },
   { out: 'docs/app/icons/apple-touch-icon.png', size: [180, 180], html: () => svgPage('docs/app/icons/maskable.svg') },
   ...[16, 32, 48, 128].map((n) => ({ out: `extension/icons/icon-${n}.png`, size: [n, n], html: () => svgPage('docs/app/icons/icon.svg') })),
-  { out: 'docs/og.png', size: [1200, 630], html: () => card(1200, 630) },
   { out: 'assets/social-preview.png', size: [1280, 640], html: () => card(1280, 640) },
 ];
 
