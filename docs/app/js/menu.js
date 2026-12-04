@@ -11,7 +11,7 @@
 //   with radio: true); disabled items can be focused but do nothing.
 //   { separator: true } draws a line.
 
-import { moveIndex, placeMenu, placeSubmenu, typeahead } from '../core/menu.js?v=a602c47ba0';
+import { moveIndex, placeMenu, placeSubmenu, typeahead } from '../core/menu.js?v=1c18cb4cf1';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const LONG_PRESS_MS = 500;

@@ -9,11 +9,11 @@
 // brokers as soon as the reply is through. The brokers are not ours and only
 // ever see a random topic and ciphertext.
 
-import { Emitter } from './emitter.js?v=a602c47ba0';
-import { randomId } from './bytes.js?v=a602c47ba0';
-import { generateWords } from './words.js?v=a602c47ba0';
-import { RelayHub } from './relay.js?v=a602c47ba0';
-import { ReplayGuard, RENDEZVOUS_ITERATIONS, deriveRendezvous, openMessage, sealMessage } from './rendezvous.js?v=a602c47ba0';
+import { Emitter } from './emitter.js?v=1c18cb4cf1';
+import { randomId } from './bytes.js?v=1c18cb4cf1';
+import { generateWords } from './words.js?v=1c18cb4cf1';
+import { RelayHub } from './relay.js?v=1c18cb4cf1';
+import { ReplayGuard, RENDEZVOUS_ITERATIONS, deriveRendezvous, openMessage, sealMessage } from './rendezvous.js?v=1c18cb4cf1';
 
 export const CODE_LIFETIME_MS = 10 * 60 * 1000;
 export const KNOCK_EVERY_MS = 1500;

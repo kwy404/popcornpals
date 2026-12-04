@@ -2,6 +2,19 @@
 
 All notable changes to popcornpals are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-04
+
+### Changed
+
+- Joining is one step. Your friend types or pastes the six words, scans the QR code or opens the invite link, and is in the room. There are no confirmation words to read back and nothing for the host to type or approve.
+- Everyone already in the room connects to a newcomer on their own, so a third, fourth or fifth friend joins the same way, with no prompt on anyone's screen.
+- The invite words still do all the security work: the handshake is encrypted with a key made from them, a relay user without the words cannot get in, and each invite works once, for 10 minutes. Since nothing is checked after the words, send an invite only to the friend you mean. SECURITY.md and the READMEs describe the model as it is now.
+- The website ticket shows only the invite words and says there is no check in.
+
+### Removed
+
+- The six confirmation words, the host's "Let them in" form and the "three wrong tries" rule.
+
 ## [0.2.0] - 2026-12-04
 
 ### Added
