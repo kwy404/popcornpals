@@ -5,8 +5,8 @@
 // share size and all three samples would collide, which does not happen with
 // real video files; for a guarantee you would need to hash every byte.
 
-import { Sha256 } from './sha256.js?v=8d18b76429';
-import { utf8 } from './bytes.js?v=8d18b76429';
+import { Sha256 } from './sha256.js?v=a602c47ba0';
+import { utf8 } from './bytes.js?v=a602c47ba0';
 
 export const SAMPLE_BYTES = 1024 * 1024;
 

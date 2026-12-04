@@ -1,8 +1,10 @@
 // The watch party in a real browser. Four people, each in their own browser
 // with a fresh profile and fake microphones:
-//   Ana starts a room and invites Bia with six words (Bia reads back the six
-//   confirmation words). Caio joins by the QR code and Dani by the copied
-//   invite link: all three carry the same words to the same room.
+//   Ana starts a room and invites Bia with six words. Caio joins by the QR
+//   code and Dani by the copied invite link: all three carry the same words
+//   to the same room, and each guest is in the moment the words arrive, with
+//   nothing to confirm on either side. A watcher on every page fails the run
+//   if any confirmation or approval prompt ever shows up.
 //   Only Ana has the generated test video: she streams it, and Bia receives
 //   its frames and its sound. Bia pauses, seeks and resumes, and Ana's player
 //   follows. Ana adds subtitles and Bia sees them.
@@ -63,6 +65,15 @@ async function person(name) {
     if (location.protocol !== 'http:') return;
     if (url) localStorage.setItem('pp:brokers', JSON.stringify(url));
     localStorage.setItem('pp:lang', '"en"');
+    // Record any confirmation or approval prompt that ever appears.
+    window.__prompts = [];
+    const look = () => {
+      for (const el of document.querySelectorAll('[id^="confirm-"], .confirm-words, .join-confirm, .confirm-step')) window.__prompts.push(el.id || el.className);
+    };
+    addEventListener('DOMContentLoaded', () => {
+      look();
+      new MutationObserver(look).observe(document.documentElement, { childList: true, subtree: true });
+    });
   }, broker?.url || '');
   const page = context.pages()[0] || (await context.newPage());
   page.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
@@ -105,10 +116,6 @@ async function wordsOf(p, selector) {
   return (await el.getAttribute('data-words')).split(' ');
 }
 
-async function typeWords(page, prefix, words) {
-  for (let i = 0; i < words.length; i++) await page.fill(`#${prefix}-${i}`, words[i]);
-}
-
 /** The QR code of the open invite, drawn on a canvas in the page and read back with jsQR here. */
 async function readQr(p) {
   const side = 360;
@@ -128,7 +135,8 @@ async function readQr(p) {
 /**
  * The host invites and the guest joins in one of the three ways the invite
  * shows: typing the six words, scanning the QR code, or opening the copied
- * invite link. Then the host types the confirmation words.
+ * invite link. That is all: the guest is in the room without anyone
+ * confirming anything, and the host does not touch the invite again.
  */
 async function invite(host, guest, { via = 'words' } = {}) {
   await host.page.click('#invite');
@@ -177,14 +185,10 @@ async function invite(host, guest, { via = 'words' } = {}) {
       await guest.page.goto('about:blank');
     }
     await guest.page.goto(url);
-    await waitFor(guest, () => ['connecting', 'confirm'].includes(window.popcornpals.S.join.stage) || window.popcornpals.S.view === 'room');
+    await waitFor(guest, () => window.popcornpals.S.join.stage === 'connecting' || window.popcornpals.S.view === 'room');
     ok(!(await guest.page.evaluate(() => location.hash)), 'the words are cleared from the address bar');
   }
-  const confirm = await wordsOf(guest, '.confirm-words');
-  await host.page.waitForSelector('#confirm-word-0', { timeout: 30000 });
-  await typeWords(host.page, 'confirm-word', confirm);
-  await host.page.click('#confirm-go');
-  await guest.page.waitForSelector('.room', { timeout: 30000 });
+  await guest.page.waitForSelector('.room', { timeout: 45000 });
   await host.page.waitForSelector('.invite-modal .invite-wait .ok', { timeout: 15000 });
   if (await host.page.locator('#invite-modal[open] .modal-x').isVisible()) await host.page.click('#invite-modal .modal-x');
   await host.page.waitForFunction(() => !document.querySelector('#invite-modal[open]'));
@@ -338,7 +342,7 @@ try {
   await invite(ana, bia);
   await waitFor(ana, () => document.querySelector('#room-count')?.dataset.count === '2');
   await waitFor(bia, () => document.querySelector('#room-count')?.dataset.count === '2');
-  log('Bia pasted the six words into one box, they spread one per box and joined; Ana typed the six confirmation words');
+  log('Bia pasted the six words into one box, they spread one per box and she was in the room, with nothing to confirm');
 
   const ids = { ana: await idOf(ana), bia: await idOf(bia) };
 
@@ -704,6 +708,11 @@ try {
   log('the words (Bia), the QR code (Caio) and the copied link (Dani) all reach the same room');
   ok(errors.length === 0, `no console errors:\n${errors.join('\n')}`);
   log('no console errors');
+  for (const p of [ana, bia, caio, dani]) {
+    const prompts = await evalApp(p, () => window.__prompts);
+    ok(prompts.length === 0, `${p.name} never saw a confirmation prompt (${prompts.join(', ')})`);
+  }
+  log('nobody ever saw a confirmation or approval prompt');
   console.log('e2e passed');
 } catch (err) {
   console.error(err.message);

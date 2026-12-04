@@ -156,7 +156,6 @@ function home(lang) {
   const base = lang === 'en' ? '' : '../';
   const home = './';
   const invite = ['dream', 'foot', 'word', 'divide', 'drastic', 'about'];
-  const check = ['velvet', 'orbit', 'lemon', 'harbor', 'pilot', 'cherry'];
   const words = (list) => list.map((w, i) => `<li><span>${i + 1}</span>${w}</li>`).join('');
   const faqs = [1, 2, 3, 4, 5, 6, 7, 8];
   const jsonld = [
@@ -222,30 +221,21 @@ ${[[1, boothArt()], [2, phoneArt()], [3, parkedArt()]].map(([n, art]) => `<li cl
 </div>
 </section>
 
-<section class="pp-sec pp-ticket-sec" id="ticket" aria-labelledby="ticket-h" v-data="{ side: 'invite' }">
+<section class="pp-sec pp-ticket-sec" id="ticket" aria-labelledby="ticket-h">
 <div class="pp-wrap pp-ticket-grid">
 <div class="pp-ticket-copy">
 ${sectionHead({ eyebrow: t('ticket.eyebrow'), title: t('ticket.title'), id: 'ticket-h', lede: t('ticket.lede') })}
-<div class="pp-seg" role="group" aria-label="${esc(t('ticket.tabsLabel'))}">
-<button type="button" class="pp-seg-btn" :class="{ 'is-on': side === 'invite' }" :aria-pressed="side === 'invite' ? 'true' : 'false'" @click="side = 'invite'">${t('ticket.tabInvite')}</button>
-<button type="button" class="pp-seg-btn" :class="{ 'is-on': side === 'check' }" :aria-pressed="side === 'check' ? 'true' : 'false'" @click="side = 'check'">${t('ticket.tabCheck')}</button>
-</div>
-<dl class="pp-stub"><div><dt>${t('ticket.room')}</dt><dd>${t('ticket.roomV')}</dd></div><div><dt>${t('ticket.valid')}</dt><dd>${t('ticket.validV')}</dd></div><div><dt>${t('ticket.link')}</dt><dd><code>#join=</code></dd></div></dl>
+<dl class="pp-stub"><div><dt>${t('ticket.room')}</dt><dd>${t('ticket.roomV')}</dd></div><div><dt>${t('ticket.valid')}</dt><dd>${t('ticket.validV')}</dd></div><div><dt>${t('ticket.entry')}</dt><dd>${t('ticket.entryV')}</dd></div><div><dt>${t('ticket.link')}</dt><dd><code>#join=</code></dd></div></dl>
 <p class="pp-small">${t('ticket.note')}</p>
 </div>
 <div class="pp-mirror-wrap">
 <div class="pp-mirror" aria-hidden="true"><span></span></div>
 <div class="pp-tag-swing">
-<div class="pp-tag" :class="{ 'is-check': side === 'check' }">
-<div class="pp-tag-face pp-tag-front" :aria-hidden="side === 'check' ? 'true' : 'false'">
+<div class="pp-tag">
+<div class="pp-tag-face">
 <p class="pp-tag-kicker">${t('ticket.kicker')}</p><p class="pp-tag-title pp-neon">popcornpals</p>
 <ol class="pp-words" aria-label="${esc(t('ticket.inviteLabel'))}">${words(invite)}</ol>
 <p class="pp-tag-cap">${t('ticket.capInvite')}</p>
-</div>
-<div class="pp-tag-face pp-tag-back" :aria-hidden="side === 'check' ? 'false' : 'true'">
-<p class="pp-tag-kicker">${t('ticket.tabCheck')}</p><p class="pp-tag-title pp-neon">popcornpals</p>
-<ol class="pp-words" aria-label="${esc(t('ticket.checkLabel'))}">${words(check)}</ol>
-<p class="pp-tag-cap">${t('ticket.capCheck')}</p>
 </div>
 </div>
 </div>

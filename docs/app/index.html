@@ -15,9 +15,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
-<link rel="stylesheet" href="app.css?v=8d18b76429">
+<link rel="stylesheet" href="app.css?v=a602c47ba0">
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
-<script type="module" src="js/main.js?v=8d18b76429"></script>
+<script type="module" src="js/main.js?v=a602c47ba0"></script>
 </head>
 <body class="app" :class="{ 'in-room': S.view === 'room' }" v-cloak>
 <a class="skip-link" href="#main">{ t('skip') }</a>
@@ -83,17 +83,9 @@
       <p class="muted" v-if="S.join.invited">{ t('join.fromLink') }</p>
       <p class="lede">{ S.join.relays }</p>
     </div>
-    <div class="join-confirm" v-if="S.join.stage === 'confirm'">
-      <p class="eyebrow">{ t('join.confirmEyebrow') }</p>
-      <h1 class="display display-sm">{ t('join.confirmTitle', { name: S.join.hostName }) }</h1>
-      <ol class="ticket-words confirm-words" :data-words="S.join.confirm.join(' ')">
-        <li v-for="(w, i) in S.join.confirm" :key="i"><span class="tw-n">{ i + 1 }</span><span class="tw-w">{ w }</span></li>
-      </ol>
-      <p class="muted">{ t('join.confirmHint') }</p>
-    </div>
-    <div class="join-wait" v-if="S.join.stage === 'refused' || S.join.stage === 'full'" role="alert">
+    <div class="join-wait" v-if="S.join.stage === 'full'" role="alert">
       <svg class="ic ic-xl" aria-hidden="true"><use href="icons.svg#i-warning"/></svg>
-      <h1 class="display display-sm">{ S.join.stage === 'full' ? t('join.full') : t('join.refused') }</h1>
+      <h1 class="display display-sm">{ t('join.full') }</h1>
       <button type="button" class="btn btn-outline" @click="S.cancelJoin()">{ t('common.back') }</button>
     </div>
   </section>
@@ -372,19 +364,7 @@
       <span class="spinner spinner-ring spinner-lg" aria-hidden="true"></span>
       <p>{ t('invite.connecting', { name: S.invite.name }) }</p>
     </div>
-    <form v-if="S.invite.stage === 'confirm'" class="confirm-step" @submit.prevent="S.confirmInvite()">
-      <p class="eyebrow">{ t('invite.confirmEyebrow') }</p>
-      <h2 class="modal-title-xl">{ t('invite.confirmTitle', { name: S.invite.name }) }</h2>
-      <p class="muted">{ t('invite.confirmHint', { name: S.invite.name }) }</p>
-      <div class="word-grid" data-prefix="confirm-word" :class="{ 'is-wrong': S.invite.wrong }">
-        <div class="word-cell" v-for="(w, i) in S.invite.typed" :key="i">
-          <label class="word-n" :for="'confirm-word-' + i">{ i + 1 }</label>
-          <input class="input word-field" :id="'confirm-word-' + i" type="text" role="combobox" aria-autocomplete="list" aria-controls="word-suggest" aria-expanded="false" autocomplete="off" autocapitalize="none" spellcheck="false" v-model="S.invite.typed[i]" :aria-label="t('words.n', { n: i + 1 })">
-        </div>
-      </div>
-      <p class="form-error" role="alert" v-show="S.invite.error">{ S.invite.error }</p>
-      <button type="submit" class="btn btn-primary btn-block" id="confirm-go">{ t('invite.confirm') }</button>
-    </form>
+
     <div v-if="S.invite.stage === 'joined'" class="invite-wait" role="status">
       <svg class="ic ic-xl ok" aria-hidden="true"><use href="icons.svg#i-check"/></svg>
       <h2 class="modal-title-xl">{ t('invite.joined', { name: S.invite.name }) }</h2>
@@ -393,7 +373,7 @@
         <button type="button" class="btn btn-outline" @click="S.closeInvite()">{ t('common.done') }</button>
       </div>
     </div>
-    <div v-if="S.invite.stage === 'expired' || S.invite.stage === 'error' || S.invite.stage === 'full' || S.invite.stage === 'refused'" class="invite-wait" role="alert">
+    <div v-if="S.invite.stage === 'expired' || S.invite.stage === 'error' || S.invite.stage === 'full'" class="invite-wait" role="alert">
       <svg class="ic ic-xl" aria-hidden="true"><use href="icons.svg#i-warning"/></svg>
       <p>{ S.invite.error }</p>
       <button type="button" class="btn btn-primary" @click="S.openInvite()" v-show="S.invite.stage !== 'full'">{ t('invite.again') }</button>

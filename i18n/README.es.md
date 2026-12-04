@@ -23,7 +23,7 @@ popcornpals es una sala de cine gratuita que funciona por completo en el navegad
 
 1. Abre **[kwy404.github.io/popcornpals/app](https://kwy404.github.io/popcornpals/app/)**, escribe tu nombre y presiona **Crear una sala**.
 2. Presiona **Invitar amigos**. Tu amigo puede escribir las seis palabras, escanear el código QR o abrir el enlace de invitación. Los tres llevan las mismas palabras.
-3. Tu amigo te lee seis palabras de confirmación. Escríbelas y se abre la puerta.
+3. Listo: tu amigo está en la sala en cuanto llegan las palabras. Nadie lee nada de vuelta ni aprueba a nadie, y quienes ya están en la sala se conectan solos al recién llegado.
 4. Elijan qué ver.
 
 <p align="center">
@@ -78,7 +78,7 @@ La extensión es opcional y solo hace falta para los sitios de streaming. Descar
 
 - Ningún servidor nuestro ve tu video, tu voz ni tus mensajes. El sitio web y la app son archivos estáticos.
 - WebRTC cifra cada conexión con DTLS. Las seis palabras se encuentran en relays MQTT públicos, cifradas con una clave hecha a partir de las palabras, así que los relays solo ven texto cifrado. En un enlace de invitación las palabras van después del `#`, una parte que los navegadores nunca envían a ningún servidor.
-- Cada invitación sirve una vez, durante 10 minutos, y el anfitrión siempre escribe las palabras de confirmación, así que unas palabras filtradas no bastan por sí solas.
+- Cada invitación sirve una vez, durante 10 minutos. Las seis palabras son la entrada completa: quien las use primero entra, sin una segunda verificación. Envíalas solo al amigo indicado y, si se filtran antes de que entre, cierra la invitación y crea otra.
 - Hasta 5 personas por sala, todas conectadas al mismo tiempo.
 - Muchos servicios de streaming bloquean la captura de pantalla de videos protegidos, así que una pantalla compartida se ve negra. Compartir nunca reemplaza una suscripción.
 - El navegador debe poder reproducir el archivo del anfitrión. Algunos formatos, como algunos archivos MKV, no se reproducen en todos los navegadores.

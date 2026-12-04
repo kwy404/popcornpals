@@ -3,31 +3,31 @@
 // the room, the players, voice and screen share, and the sync loop that keeps
 // this screen on the room's clock.
 
-import { translate, pickLang, LANGS, HTML_LANG, LANG_NAMES } from './i18n.js?v=8d18b76429';
-import { wireControls } from './controls.js?v=8d18b76429';
-import { Room } from './room.js?v=8d18b76429';
-import { FilePlayer, ScreenView, YouTubePlayer } from './players.js?v=8d18b76429';
-import { Media } from './media.js?v=8d18b76429';
-import { wireWordInputs } from './words-ui.js?v=8d18b76429';
-import { Menu, bindContextMenu } from './menu.js?v=8d18b76429';
-import { CodeCreator, CodeJoiner } from '../core/pairing.js?v=8d18b76429';
-import { DEFAULT_BROKERS } from '../core/relay.js?v=8d18b76429';
-import { MAX_MEMBERS } from '../core/mesh.js?v=8d18b76429';
-import { STUN_SERVERS, buildIceServers, parseTurn } from '../core/rtc.js?v=8d18b76429';
-import { probeAll } from '../core/stun.js?v=8d18b76429';
-import { correction, hasEnded, positionAt, joinView, pressIntent } from '../core/sync.js?v=8d18b76429';
-import { message as extMessage, readMessage as readExtMessage, stateForPlayer } from '../core/extsync.js?v=8d18b76429';
-import { cueText, parseSubtitles } from '../core/subtitles.js?v=8d18b76429';
-import { qualityText, streamQuality } from '../core/quality.js?v=8d18b76429';
-import { parseYouTube } from '../core/youtube.js?v=8d18b76429';
-import { quickHash, formatSize } from '../core/filehash.js?v=8d18b76429';
-import { REACTIONS, formatTime, splitTimes } from '../core/chat.js?v=8d18b76429';
-import { NOISE_MODES, duckStep } from '../core/voice.js?v=8d18b76429';
-import { cleanName, colorFor, initials } from '../core/people.js?v=8d18b76429';
-import { randomId } from '../core/crypto.js?v=8d18b76429';
-import { WORD_COUNT, resolvePhrase, wordsFromLink, wordsLink } from '../core/words.js?v=8d18b76429';
-import { encodeQR, qrSvg } from '../core/qr.js?v=8d18b76429';
-import { VERSION } from '../core/version.js?v=8d18b76429';
+import { translate, pickLang, LANGS, HTML_LANG, LANG_NAMES } from './i18n.js?v=a602c47ba0';
+import { wireControls } from './controls.js?v=a602c47ba0';
+import { Room } from './room.js?v=a602c47ba0';
+import { FilePlayer, ScreenView, YouTubePlayer } from './players.js?v=a602c47ba0';
+import { Media } from './media.js?v=a602c47ba0';
+import { wireWordInputs } from './words-ui.js?v=a602c47ba0';
+import { Menu, bindContextMenu } from './menu.js?v=a602c47ba0';
+import { CodeCreator, CodeJoiner } from '../core/pairing.js?v=a602c47ba0';
+import { DEFAULT_BROKERS } from '../core/relay.js?v=a602c47ba0';
+import { MAX_MEMBERS } from '../core/mesh.js?v=a602c47ba0';
+import { STUN_SERVERS, buildIceServers, parseTurn } from '../core/rtc.js?v=a602c47ba0';
+import { probeAll } from '../core/stun.js?v=a602c47ba0';
+import { correction, hasEnded, positionAt, joinView, pressIntent } from '../core/sync.js?v=a602c47ba0';
+import { message as extMessage, readMessage as readExtMessage, stateForPlayer } from '../core/extsync.js?v=a602c47ba0';
+import { cueText, parseSubtitles } from '../core/subtitles.js?v=a602c47ba0';
+import { qualityText, streamQuality } from '../core/quality.js?v=a602c47ba0';
+import { parseYouTube } from '../core/youtube.js?v=a602c47ba0';
+import { quickHash, formatSize } from '../core/filehash.js?v=a602c47ba0';
+import { REACTIONS, formatTime, splitTimes } from '../core/chat.js?v=a602c47ba0';
+import { NOISE_MODES, duckStep } from '../core/voice.js?v=a602c47ba0';
+import { cleanName, colorFor, initials } from '../core/people.js?v=a602c47ba0';
+import { randomId } from '../core/crypto.js?v=a602c47ba0';
+import { WORD_COUNT, resolvePhrase, wordsFromLink, wordsLink } from '../core/words.js?v=a602c47ba0';
+import { encodeQR, qrSvg } from '../core/qr.js?v=a602c47ba0';
+import { VERSION } from '../core/version.js?v=a602c47ba0';
 
 // Storage
 
@@ -66,7 +66,7 @@ const app = {
   creator: null,
   joiner: null,
   invite: null,
-  heldPeer: null,
+  invitedPeer: null,
   fileMode: 'play',
   lastStatus: 0,
   blocked: false,
@@ -127,7 +127,7 @@ const initial = {
   name: store.get('name', ''),
   busy: false,
   reactions: [...REACTIONS],
-  join: { stage: 'type', words: blankWords(), error: '', relays: '', confirm: [], hostName: '', invited: false },
+  join: { stage: 'type', words: blankWords(), error: '', relays: '', hostName: '', invited: false },
   room: { count: 1, max: MAX_MEMBERS, isHost: false, hostName: '', lock: false, canControl: true },
   people: [],
   media: blankMedia(),
@@ -138,7 +138,7 @@ const initial = {
   tab: 'chat',
   voice: { on: false, muted: false, error: '', camera: false, noise: NOISE_MODES.includes(store.get('noise')) ? store.get('noise') : 'strong', duck: store.get('duck', true) !== false, processing: '' },
   replyTo: null,
-  invite: { open: false, stage: 'making', words: [], qr: '', link: '', copied: false, name: '', error: '', relays: '', typed: blankWords(), wrong: false },
+  invite: { open: false, stage: 'making', words: [], qr: '', link: '', copied: false, name: '', error: '', relays: '' },
   devices: { mic: [], cam: [], out: [], micId: store.get('micId', ''), camId: store.get('camId', ''), outId: store.get('outId', ''), canOutput: typeof HTMLMediaElement !== 'undefined' && 'setSinkId' in HTMLMediaElement.prototype, unnamed: false },
   share: { open: false },
   settings: { open: false, stun: STUN_SERVERS.map((url) => ({ url, ok: null })), turnUrls: '', turnUser: '', turnPass: '', turnError: '', turnSaved: false, brokers: '' },
@@ -188,7 +188,7 @@ const actions = {
   },
   openJoin(words) {
     S.view = 'join';
-    Object.assign(S.join, { stage: 'type', error: '', relays: '', confirm: [], invited: !!words });
+    Object.assign(S.join, { stage: 'type', error: '', relays: '', invited: !!words });
     S.join.words.splice(0, WORD_COUNT, ...(words || blankWords()).slice(0, WORD_COUNT));
     setTimeout(() => (words ? $('join-go') : $('join-word-0'))?.focus(), 60);
   },
@@ -222,25 +222,6 @@ const actions = {
     S.invite.copied = true;
     clearTimeout(app.copiedTimer);
     app.copiedTimer = setTimeout(() => (S.invite.copied = false), 2200);
-  },
-  confirmInvite() {
-    const res = resolvePhrase(S.invite.typed.map((w) => w || ''));
-    if (!res.ok) {
-      S.invite.error = t('join.incomplete');
-      return;
-    }
-    const r = app.room?.confirmHeld(app.heldPeer, res.words);
-    if (r === 'ok') {
-      S.invite.stage = 'joined';
-      S.invite.error = '';
-    } else if (r === 'refused') {
-      S.invite.stage = 'refused';
-      S.invite.error = t('invite.refused', { name: S.invite.name });
-    } else {
-      S.invite.wrong = true;
-      S.invite.error = t('invite.wrong', { name: S.invite.name, left: r?.left ?? 0 });
-      setTimeout(() => (S.invite.wrong = false), 600);
-    }
   },
 
   leave() {
@@ -689,21 +670,7 @@ async function startJoin(words) {
     const room = new Room({ self: { id: myId, name: S.name }, roomId: String(invite.room.id), host: false, iceServers });
     app.room = room;
     S.join.hostName = cleanName(invite.host.name, 'Host');
-    room.on('link-open', ({ peerId }) => {
-      if (peerId !== invite.host.id || S.view === 'room') return;
-      const words = room.confirmationWords(peerId, msg.nonce);
-      if (words) {
-        S.join.confirm.splice(0, S.join.confirm.length, ...words);
-        S.join.stage = 'confirm';
-      }
-    });
-    room.on('pair', ({ ok }) => {
-      if (!ok) {
-        S.join.stage = 'refused';
-        room.leave();
-        app.room = null;
-      }
-    });
+    // The words were the ticket: the room lets the guest in as soon as the link opens.
     room.on('welcome', () => {
       stopJoiner();
       enterRoom(room);
@@ -757,8 +724,7 @@ async function openInvite() {
   if (!room) return;
   app.creator?.stop();
   if (app.invite && !app.invite.answered) room.mesh.cancelInvite(app.invite.inviteId);
-  Object.assign(S.invite, { open: true, stage: 'making', words: [], qr: '', link: '', copied: false, name: '', error: '', relays: '', wrong: false });
-  S.invite.typed.splice(0, WORD_COUNT, ...blankWords());
+  Object.assign(S.invite, { open: true, stage: 'making', words: [], qr: '', link: '', copied: false, name: '', error: '', relays: '' });
   if (room.mesh.full) {
     S.invite.stage = 'full';
     S.invite.error = t('invite.full');
@@ -766,10 +732,9 @@ async function openInvite() {
   }
   try {
     const { inviteId, sdp } = await room.mesh.createInvite();
-    const nonce = randomId(12);
-    const invite = { inviteId, nonce, answered: false };
+    const invite = { inviteId, answered: false };
     app.invite = invite;
-    const creator = new CodeCreator(Promise.resolve({ invite: { inviteId, room: { id: room.mesh.room.id }, host: { id: room.self.id, name: room.self.name }, sdp }, nonce }), { brokers: brokers() });
+    const creator = new CodeCreator(Promise.resolve({ invite: { inviteId, room: { id: room.mesh.room.id }, host: { id: room.self.id, name: room.self.name }, sdp } }), { brokers: brokers() });
     app.creator = creator;
     creator.on('status', (st) => (S.invite.relays = t('invite.relays', { n: st.connected.length, total: st.total })));
     creator.on('expired', () => {
@@ -785,12 +750,11 @@ async function openInvite() {
       S.invite.name = cleanName(reply.peer.name);
       S.invite.stage = 'connecting';
       const peerId = String(reply.peer.id);
-      // Ready for the confirmation before the link can open.
-      app.heldPeer = peerId;
-      room.expectPairing(peerId, nonce);
+      // The reply came sealed with the invite words, so the guest is in as soon as the link opens.
+      app.invitedPeer = peerId;
       try {
-        await room.mesh.acceptReply({ inviteId: String(reply.inviteId), roomId: String(reply.roomId || ''), peer: { id: peerId, name: S.invite.name }, sdp: reply.sdp }, { hold: true });
-        if (room.mesh.held.has(peerId) && S.invite.stage === 'connecting') S.invite.stage = 'confirm';
+        await room.mesh.acceptReply({ inviteId: String(reply.inviteId), roomId: String(reply.roomId || ''), peer: { id: peerId, name: S.invite.name }, sdp: reply.sdp });
+        if (room.mesh.links.has(peerId) && S.invite.stage === 'connecting') S.invite.stage = 'joined';
       } catch (e) {
         S.invite.stage = 'error';
         S.invite.error = e.message;
@@ -849,6 +813,7 @@ function enterRoom(room) {
     renderRoom();
   });
   room.on('link-open', ({ peerId, link }) => {
+    if (peerId === app.invitedPeer && S.invite.stage === 'connecting') S.invite.stage = 'joined';
     app.media.attach(peerId, link);
     if (app.subs && app.subs.owner === myId) room.sendSubs(app.subs, peerId);
     if (app.streaming) setTimeout(measureQuality, 1500);
@@ -874,16 +839,10 @@ function enterRoom(room) {
   room.on('chat', () => renderChat(true));
   room.on('burst', ({ from, r }) => showBurst(from, r));
   room.on('refused', ({ result }) => toast(result === 'conflict' ? t('conflict') : t('lock.locked'), 'warn'));
-  room.on('held', (peerId) => {
-    if (peerId !== app.heldPeer) return;
-    S.invite.stage = 'confirm';
-    setTimeout(() => $('confirm-word-0')?.focus(), 60);
-  });
-  room.on('held-close', (peerId) => {
-    if (peerId === app.heldPeer && S.invite.stage === 'confirm') {
-      S.invite.stage = 'error';
-      S.invite.error = t('fail.timeout');
-    }
+  room.on('link-failed', ({ peerId, diagnosis }) => {
+    if (peerId !== app.invitedPeer || S.invite.stage !== 'connecting') return;
+    S.invite.stage = 'error';
+    S.invite.error = t('fail.' + (diagnosis || 'timeout'));
   });
   room.on('rejected', () => {
     S.invite.stage = 'full';
@@ -1565,7 +1524,6 @@ function boot() {
       // A pasted phrase or link joins at once; typed words wait for the button.
       if (prefix === 'join-word' && how === 'spread' && S.join.stage !== 'connecting') actions.joinRoom();
       else if (prefix === 'join-word') $('join-go')?.focus();
-      if (prefix === 'confirm-word') $('confirm-go')?.focus();
     },
   });
   $('file-input').addEventListener('change', (e) => onFilePicked(e.target.files?.[0]));

@@ -23,7 +23,7 @@ popcornpals is a free watch party that runs entirely in the browser: watch YouTu
 
 1. Open **[kwy404.github.io/popcornpals/app](https://kwy404.github.io/popcornpals/app/)**, type your name and press **Start a room**.
 2. Press **Invite friends**. Your friend can type the six words, scan the QR code or open the invite link. All three carry the same words.
-3. Your friend reads six confirmation words back to you. Type them and the door opens.
+3. That is it: your friend is in the room the moment the words arrive. Nobody reads anything back or approves anyone, and everyone already in the room connects to the newcomer on their own.
 4. Pick something to watch.
 
 <p align="center">
@@ -78,7 +78,7 @@ The extension is optional and only needed for streaming sites. Download the zip 
 
 - No server of ours sees your video, voice or messages. The website and the app are static files.
 - WebRTC encrypts every connection with DTLS. The six words meet on public MQTT relays, encrypted with a key made from the words, so the relays only see ciphertext. In an invite link the words sit after the `#`, a part browsers never send to any server.
-- Each invite works once, for 10 minutes, and the host always types the confirmation words, so leaked words alone are not enough.
+- Each invite works once, for 10 minutes. The six words are the whole ticket: whoever uses them first gets in, with no second check. Send them only to the friend you mean, and if they leak before your friend joins, close the invite and make a new one.
 - Up to 5 people per room, all online at the same time.
 - Many streaming services block screen capture of protected video, so a shared screen shows black. Sharing never replaces a subscription.
 - The browser must be able to play the host's file. Some formats, such as some MKV files, do not play in every browser.

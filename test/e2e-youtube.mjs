@@ -120,11 +120,7 @@ try {
   await bia.page.fill('#name', 'Bia');
   await bia.page.click('#open-join');
   await bia.page.fill('#join-word-0', words.join(' '));
-  await bia.page.waitForFunction(() => (document.querySelector('.confirm-words')?.dataset.words || '').split(' ').filter(Boolean).length === 6, null, { timeout: 45000 });
-  const confirm = (await bia.page.getAttribute('.confirm-words', 'data-words')).split(' ');
-  for (let i = 0; i < 6; i++) await ana.page.fill(`#confirm-word-${i}`, confirm[i]);
-  await ana.page.click('#confirm-go');
-  await bia.page.waitForSelector('.room', { timeout: 30000 });
+  await bia.page.waitForSelector('.room', { timeout: 45000 });
   await ana.page.click('#invite-modal .modal-x').catch(() => {});
   log('Bia joined the room');
 

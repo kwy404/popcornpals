@@ -5,6 +5,8 @@
 // 1. A member makes an invite (a WebRTC offer). The guest answers it. The
 //    offer and the answer travel through the six word handshake
 //    (pairing.js), and that single round trip opens a link inviter <-> guest.
+//    The link is in the room as soon as it opens: knowing the six words is
+//    the ticket, nobody confirms anything afterwards.
 // 2. The introducer (whoever made the invite) welcomes the newcomer with the
 //    member list and tells the others who joined.
 // 3. The newcomer offers a link to every online member. Offers and answers
@@ -17,15 +19,13 @@
 // The protocol only needs links with offer(), answer(), complete(), send()
 // and close(), so tests run it over an in-memory transport.
 
-import { randomId } from './crypto.js?v=8d18b76429';
-import { Emitter } from './emitter.js?v=8d18b76429';
+import { randomId } from './crypto.js?v=a602c47ba0';
+import { Emitter } from './emitter.js?v=a602c47ba0';
 
 export { Emitter };
 
 /** The most people online in one room, the host included. Change it here only. */
 export const MAX_MEMBERS = 5;
-/** App message types a held link may exchange before it is let in (the pairing confirmation). */
-export const HELD_TYPES = new Set(['pair']);
 export const INTRO_TIMEOUT = 30000;
 
 /** The online member who joined first, by joinedAt then id. */
@@ -95,7 +95,6 @@ export class Mesh extends Emitter {
     this.pending = new Map();
     this.answeredInvites = new Map();
     this.answeredSids = new Set();
-    this.held = new Map();
     this.outgoing = new Map();
     this.timers = new Set();
     this.relay = host ? this.self.id : null;
@@ -188,7 +187,7 @@ export class Mesh extends Emitter {
   }
 
   /** Host side: apply a reply code. */
-  async acceptReply(reply, { hold = false } = {}) {
+  async acceptReply(reply) {
     const p = this.pending.get(reply.inviteId);
     // The same reply twice (pasted again, or delivered by another tab or relay) is not an error.
     if (!p && this.answeredInvites.has(reply.inviteId)) throw new MeshError('answered', 'This reply was already used.');
@@ -202,7 +201,6 @@ export class Mesh extends Emitter {
     this.answeredInvites.set(reply.inviteId, reply.peer.id);
     p.link.peerId = reply.peer.id;
     p.link.peer = reply.peer;
-    p.link.hold = hold;
     await p.link.complete(reply.sdp);
     return p.link;
   }
@@ -232,7 +230,7 @@ export class Mesh extends Emitter {
   sendTo(peerId, body) {
     const env = { t: 'm', id: randomId(8), from: this.self.id, to: peerId, body };
     this._remember(env.id);
-    const direct = this.links.get(peerId) || this.held.get(peerId);
+    const direct = this.links.get(peerId);
     if (direct) return this._send(direct, env);
     const relay = this.links.get(this.relay);
     if (relay) return this._send(relay, env);
@@ -251,11 +249,10 @@ export class Mesh extends Emitter {
   }
 
   /** Take over a link that was opened outside this mesh. This peer acts as the introducer of the other side. */
-  adopt(link, peer, { hold = false } = {}) {
+  adopt(link, peer) {
     link.peerId = peer.id;
     link.peer = peer;
     link.introduce = true;
-    link.hold = hold;
     link.onopen = () => this._onOpen(link);
     link.onmessage = (data) => this._onRaw(link, data);
     link.onclose = () => this._onClose(link);
@@ -263,31 +260,6 @@ export class Mesh extends Emitter {
     if (link.open) this._onOpen(link);
   }
 
-  /**
-   * Let a held link in: a guest who joined with six words waits here until the
-   * inviter confirms the six confirmation words.
-   */
-  release(peerId) {
-    const link = this.held.get(peerId);
-    if (!link) return false;
-    this.held.delete(peerId);
-    link.hold = false;
-    const queue = link.queue || [];
-    link.queue = [];
-    this._onOpen(link);
-    for (const data of queue) this._onRaw(link, data);
-    return true;
-  }
-
-  /** Turn a held link away with a reason the guest's app can show. */
-  refuse(peerId, reason = 'refused') {
-    const link = this.held.get(peerId);
-    if (!link) return false;
-    this.held.delete(peerId);
-    this._send(link, { t: 'refused', reason });
-    setTimeout(() => link.close(), 200);
-    return true;
-  }
 
   /** Leave the room: say goodbye and close every link. */
   leave() {
@@ -297,8 +269,6 @@ export class Mesh extends Emitter {
     for (const t of this.timers) clearTimeout(t);
     this.timers.clear();
     for (const { link } of this.pending.values()) link.close();
-    for (const link of this.held.values()) link.close();
-    this.held.clear();
     for (const link of this.outgoing.values()) link.close();
     for (const link of [...this.links.values()]) link.close();
     this.pending.clear();
@@ -352,13 +322,7 @@ export class Mesh extends Emitter {
         setTimeout(() => link.close(), 200);
         return;
       }
-      if (link.hold) {
-        this.links.delete(id);
-        link.queue = [];
-        this.held.set(id, link);
-        this.emit('held', { peerId: id, link, peer: link.peer });
-        return;
-      }
+
       const have = this.members.get(id);
       const member = { id, name: link.peer?.name || have?.name || 'member', avatar: link.peer?.avatar || have?.avatar || '', joinedAt: this.now(), online: true };
       this.members.set(id, member);
@@ -377,11 +341,6 @@ export class Mesh extends Emitter {
 
   _onClose(link) {
     const id = link.peerId;
-    if (id && this.held.get(id) === link) {
-      this.held.delete(id);
-      this.emit('held-close', { peerId: id });
-      return;
-    }
     for (const [sid, l] of this.outgoing) if (l === link) this.outgoing.delete(sid);
     if (!id || this.links.get(id) !== link) return;
     this.links.delete(id);
@@ -412,15 +371,7 @@ export class Mesh extends Emitter {
     }
     if (!msg || typeof msg.t !== 'string') return;
     const from = link.peerId;
-    if (from && link.hold && this.held.get(from) === link) {
-      if (msg.t === 'm' && msg.to === this.self.id && msg.from === from && HELD_TYPES.has(msg.body?.type)) {
-        this.emit('message', { from, body: msg.body, id: msg.id, via: from, direct: true, held: true });
-      } else if (link.queue.length < 200) {
-        link.queue.push(data);
-      }
-      return;
-    }
-    // Only links that made it into the mesh may talk (a refused guest may not).
+    // Only links that made it into the mesh may talk (a guest turned away from a full room may not).
     if (!from || this.links.get(from) !== link) return;
     try {
       await this._handle(link, from, msg);
@@ -503,10 +454,7 @@ export class Mesh extends Emitter {
         link.close();
         return;
       }
-      case 'refused':
-        if (from !== this.introducer) return;
-        this.emit('refused', { reason: String(msg.reason || 'refused').slice(0, 40) });
-        return;
+
       case 'full':
         if (from !== this.introducer) return;
         this.emit('full', { max: Number(msg.max) || this.max, count: Number(msg.count) || Number(msg.max) || this.max });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fakeBroker } from './fake-broker.js';
 import { CodeCreator, CodeJoiner } from '../src/pairing.js';
-import { confirmWords, generateWords } from '../src/words.js';
+import { generateWords } from '../src/words.js';
 
 const opts = (WebSocket) => ({ brokers: ['wss://a', 'wss://b'], WebSocket, iterations: 1000, knockEvery: 20, timeout: 200 });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -16,7 +16,7 @@ const until = async (fn, ms = 3000) => {
 describe('six word pairing over relays', () => {
   it('swaps the invite and the reply with nothing but the words', async () => {
     const WS = fakeBroker();
-    const creator = new CodeCreator(Promise.resolve({ invite: { k: 'i', x: 'inv1' }, nonce: 'n1' }), opts(WS));
+    const creator = new CodeCreator(Promise.resolve({ invite: { k: 'i', x: 'inv1' } }), opts(WS));
     const words = await creator.start();
     const joiner = new CodeJoiner(opts(WS));
     const offers = [];
@@ -25,7 +25,7 @@ describe('six word pairing over relays', () => {
     creator.on('answer', (m) => answers.push(m));
     await joiner.start([...words]);
     await until(() => offers.length === 1);
-    expect(offers[0]).toMatchObject({ invite: { k: 'i', x: 'inv1' }, nonce: 'n1' });
+    expect(offers[0]).toMatchObject({ invite: { k: 'i', x: 'inv1' } });
     joiner.sendAnswer({ reply: { k: 'r', x: 'inv1' } });
     await until(() => answers.length === 1);
     await wait(150);
@@ -72,11 +72,30 @@ describe('six word pairing over relays', () => {
     joiner.stop();
   });
 
-  it('derives the same confirmation words on both ends, different for another certificate', () => {
-    const a = 'sha-256 AA:BB';
-    const b = 'sha-256 CC:DD';
-    expect(confirmWords(a, b, 'nonce')).toEqual(confirmWords(b, a, 'nonce'));
-    expect(confirmWords(a, 'sha-256 EE:FF', 'nonce')).not.toEqual(confirmWords(a, b, 'nonce'));
-    expect(confirmWords(a, b, 'other')).not.toEqual(confirmWords(a, b, 'nonce'));
+  it('turns away a relay user who does not know the words: nothing they send is read as a knock', async () => {
+    const WS = fakeBroker();
+    const creator = new CodeCreator(Promise.resolve({ invite: 'secret' }), opts(WS));
+    const words = await creator.start();
+    const answers = [];
+    creator.on('answer', (m) => answers.push(m));
+    // A stranger on the same relays, with other words, knocks and answers.
+    const stranger = new CodeJoiner(opts(WS));
+    await stranger.start(generateWords());
+    stranger.host = 'x';
+    stranger.sendAnswer({ reply: 'forged' });
+    await wait(200);
+    expect(creator.guest).toBe(null);
+    expect(answers).toEqual([]);
+    // The friend with the words still gets in, in one step.
+    const friend = new CodeJoiner(opts(WS));
+    const offers = [];
+    friend.on('offer', (m) => offers.push(m));
+    await friend.start(words);
+    await until(() => offers.length === 1);
+    expect(offers[0].invite).toBe('secret');
+    friend.sendAnswer({ reply: 'ok' });
+    await until(() => answers.length === 1);
+    expect(answers[0].reply).toBe('ok');
+    for (const s of [creator, stranger, friend]) s.stop();
   });
 });

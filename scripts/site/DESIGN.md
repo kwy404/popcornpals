@@ -56,8 +56,8 @@ A projector beam crosses the sky to the screen.
 
 1. How it works: one road from the ticket booth to your parking spot, three
    stops along it.
-2. The ticket: the six words on a hang tag from a rear view mirror. It swings,
-   and flips between the invite words and the check in words.
+2. The ticket: the six words on a hang tag from a rear view mirror. It swings.
+   One side only: the words are the whole ticket, with no check in after.
 3. What to watch: the marquee. "Now showing" in neon over four bulb framed
    feature panels.
 4. Together: the snack bar menu board, backlit, one item per room feature.

@@ -1,16 +1,15 @@
 // One watch party on this device: the mesh of links to the others, the room
 // state (owned by the host, see core/sync.js), the clock offset to the host,
-// chat, reactions, statuses and the pairing confirmation for new guests.
+// chat, reactions and statuses.
 
-import { Emitter } from '../core/emitter.js?v=8d18b76429';
-import { Mesh } from '../core/mesh.js?v=8d18b76429';
-import { RtcLink } from '../core/rtc.js?v=8d18b76429';
-import { ClockSync, applyIntent, initialState, isNewer, positionAt, takeOver } from '../core/sync.js?v=8d18b76429';
-import { randomId, sdpFingerprints } from '../core/crypto.js?v=8d18b76429';
-import { confirmWords } from '../core/words.js?v=8d18b76429';
-import { REACTIONS, RateLimit, addMessage, cleanMessage, toggleReaction } from '../core/chat.js?v=8d18b76429';
-import { cleanName } from '../core/people.js?v=8d18b76429';
-import { cleanCues } from '../core/subtitles.js?v=8d18b76429';
+import { Emitter } from '../core/emitter.js?v=a602c47ba0';
+import { Mesh } from '../core/mesh.js?v=a602c47ba0';
+import { RtcLink } from '../core/rtc.js?v=a602c47ba0';
+import { ClockSync, applyIntent, initialState, isNewer, positionAt, takeOver } from '../core/sync.js?v=a602c47ba0';
+import { randomId } from '../core/crypto.js?v=a602c47ba0';
+import { REACTIONS, RateLimit, addMessage, cleanMessage, toggleReaction } from '../core/chat.js?v=a602c47ba0';
+import { cleanName } from '../core/people.js?v=a602c47ba0';
+import { cleanCues } from '../core/subtitles.js?v=a602c47ba0';
 
 const STATUSES = new Set(['idle', 'watching', 'paused', 'buffering', 'loading', 'needs-file', 'mismatch', 'blocked', 'sharing', 'screen', 'streaming', 'ext-missing']);
 const SUB_CHUNK = 250;
@@ -37,7 +36,7 @@ export class Room extends Emitter {
     this.clock = new ClockSync();
     this.statuses = new Map();
     this.chat = [];
-    this.pairing = new Map();
+
     this.introducer = null;
     this.limits = new RateLimit({ max: 10, windowMs: 5000 });
     this.bursts = new RateLimit({ max: 8, windowMs: 3000 });
@@ -58,10 +57,7 @@ export class Room extends Emitter {
     });
     m.on('relay', (id) => this._onHostChange(id));
     m.on('welcome', () => this.emit('welcome'));
-    m.on('held', ({ peerId }) => this.emit('held', peerId));
-    m.on('held-close', ({ peerId }) => this.emit('held-close', peerId));
     m.on('full', (f) => this.emit('full', f));
-    m.on('refused', (r) => this.emit('refused-pairing', r));
     m.on('rejected', (r) => this.emit('rejected', r));
     m.on('error', (err) => console.warn('popcornpals mesh:', err));
 
@@ -204,46 +200,6 @@ export class Room extends Emitter {
     this.mesh.broadcast({ type: 'status', ...status });
   }
 
-  // Pairing confirmation (the inviter's side keeps a new guest held until the words match)
-
-  expectPairing(peerId, nonce) {
-    this.pairing.set(peerId, { nonce, attempts: 0 });
-  }
-
-  _linkOf(peerId) {
-    return this.mesh.links.get(peerId) || this.mesh.held.get(peerId) || null;
-  }
-
-  /** The six confirmation words of the connection with a peer: the same on both screens. */
-  confirmationWords(peerId, nonce) {
-    const link = this._linkOf(peerId);
-    const local = sdpFingerprints(link?.pc?.localDescription?.sdp).join(',');
-    const remote = sdpFingerprints(link?.pc?.remoteDescription?.sdp).join(',');
-    if (!local || !remote || !nonce) return null;
-    return confirmWords(local, remote, nonce);
-  }
-
-  /** The inviter typed the words the guest sees. Returns 'ok', 'refused' or { left }. */
-  confirmHeld(peerId, typed) {
-    const p = this.pairing.get(peerId);
-    if (!p) return 'refused';
-    const expected = this.confirmationWords(peerId, p.nonce);
-    if (expected && expected.join(' ') === typed.join(' ')) {
-      this.pairing.delete(peerId);
-      this.mesh.sendTo(peerId, { type: 'pair', ok: true });
-      setTimeout(() => this.mesh.release(peerId), 50);
-      return 'ok';
-    }
-    p.attempts++;
-    if (p.attempts >= 3) {
-      this.pairing.delete(peerId);
-      this.mesh.sendTo(peerId, { type: 'pair', ok: false });
-      setTimeout(() => this.mesh.refuse(peerId, 'words'), 50);
-      return 'refused';
-    }
-    return { left: 3 - p.attempts };
-  }
-
   // Links
 
   _onLinkOpen(peerId, link) {
@@ -323,9 +279,6 @@ export class Room extends Emitter {
       }
       case 'burst':
         if (REACTIONS.includes(body.r) && this.bursts.allow(from)) this.emit('burst', { from, r: body.r });
-        return;
-      case 'pair':
-        this.emit('pair', { from, ok: !!body.ok });
         return;
       case 'subs': {
         // Subtitles arrive in parts; keep them until the last part is in.

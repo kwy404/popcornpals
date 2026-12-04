@@ -91,6 +91,42 @@ describe('mesh introduction', () => {
     for (const m of all) expect(m.memberList().map((x) => x.id)).toEqual(order);
   });
 
+  it('lets a guest in the moment the link opens, with no hold and nothing to confirm', async () => {
+    const hub = new FakeHub();
+    const host = peer(hub, 'aa', { host: true });
+    const guest = peer(hub, 'bb');
+    const opened = [];
+    host.on('link-open', ({ peerId }) => opened.push(peerId));
+    const { inviteId, sdp } = await host.createInvite();
+    const reply = await guest.acceptInvite({ inviteId, room: host.room, host: host.self, sdp });
+    // An old caller that still asks to hold the guest is ignored.
+    await host.acceptReply(reply, { hold: true });
+    await settle();
+    expect(opened).toEqual(['bb']);
+    expect(linked(host)).toEqual(['bb']);
+    expect(online(host)).toEqual(['aa', 'bb']);
+    expect(host.held).toBeUndefined();
+    expect(host.release).toBeUndefined();
+    expect(host.refuse).toBeUndefined();
+  });
+
+  it('connects three people with one invite each and no prompt on anyone', async () => {
+    const hub = new FakeHub();
+    const a = peer(hub, 'aa', { host: true });
+    const b = peer(hub, 'bb');
+    const c = peer(hub, 'cc');
+    const events = [];
+    for (const m of [a, b, c]) for (const e of ['held', 'refused']) m.on(e, () => events.push(`${m.self.id} ${e}`));
+    await join(a, b);
+    // Bia invites Caio this time: any member can, and Ana links to him on her own.
+    await join(b, c);
+    await settle();
+    for (const m of [a, b, c]) expect(online(m)).toEqual(['aa', 'bb', 'cc']);
+    expect(linked(a)).toEqual(['bb', 'cc']);
+    expect(linked(c)).toEqual(['aa', 'bb']);
+    expect(events).toEqual([]);
+  });
+
   it('holds at most five people, the host included, and tells the sixth why', async () => {
     expect(MAX_MEMBERS).toBe(5);
     const hub = new FakeHub();

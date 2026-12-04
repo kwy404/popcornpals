@@ -49,6 +49,17 @@ describe('app strings', () => {
     expect(invite).toContain('id="copy-link"');
   });
 
+  it('has no confirmation step anywhere: no words to read back, no host approval', () => {
+    const main = readFileSync('docs/app/js/main.js', 'utf8');
+    expect(html).not.toMatch(/confirm-word|confirm-words|confirm-go|join-confirm|confirmInvite/);
+    expect(html).not.toContain("stage === 'confirm'");
+    expect(main).not.toMatch(/hold: true|confirmHeld|expectPairing|confirmationWords|stage = 'confirm'/);
+    for (const lang of LANGS) {
+      const keys = Object.keys(STRINGS[lang]).filter((k) => /^(join|invite)\.(confirm|wrong|refused)/.test(k));
+      expect(keys, lang).toEqual([]);
+    }
+  });
+
   it('offers microphone, camera and speaker pickers in the settings', () => {
     for (const id of ['dev-mic', 'dev-cam', 'dev-out']) {
       expect(html).toMatch(new RegExp(`id="${id}" role="combobox" aria-haspopup="listbox"`));

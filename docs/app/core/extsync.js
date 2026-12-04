@@ -14,7 +14,7 @@
 //   player -> app  'status' { found, playing, pos, duration, seekable, site, title }
 //                  'event'  { action: 'play' | 'pause' | 'seek' | 'rate', pos, rate }
 
-import { SYNC, correction, positionAt } from './sync.js?v=8d18b76429';
+import { SYNC, correction, positionAt } from './sync.js?v=a602c47ba0';
 
 export const PROTOCOL = 1;
 export const TYPES = Object.freeze(['state', 'room', 'status', 'event', 'hello']);

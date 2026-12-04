@@ -23,7 +23,7 @@ O popcornpals é uma sessão de cinema em grupo gratuita que roda inteira no nav
 
 1. Abra **[kwy404.github.io/popcornpals/app](https://kwy404.github.io/popcornpals/app/)**, digite seu nome e toque em **Criar uma sala**.
 2. Toque em **Convidar amigos**. Seu amigo pode digitar as seis palavras, escanear o código QR ou abrir o link de convite. Os três levam as mesmas palavras.
-3. Seu amigo lê seis palavras de confirmação para você. Digite e a porta se abre.
+3. Pronto: seu amigo está na sala assim que as palavras chegam. Ninguém lê nada de volta nem aprova ninguém, e quem já está na sala se conecta ao recém-chegado sozinho.
 4. Escolha o que assistir.
 
 <p align="center">
@@ -78,7 +78,7 @@ A extensão é opcional e só é necessária para sites de streaming. Baixe o zi
 
 - Nenhum servidor nosso vê seu vídeo, sua voz ou suas mensagens. O site e o app são arquivos estáticos.
 - O WebRTC criptografa toda conexão com DTLS. As seis palavras se encontram em relays MQTT públicos, criptografadas com uma chave feita das palavras, então os relays só veem texto cifrado. No link de convite as palavras ficam depois do `#`, parte que o navegador nunca envia a servidor nenhum.
-- Cada convite vale uma vez, por 10 minutos, e o anfitrião sempre digita as palavras de confirmação, então palavras vazadas sozinhas não bastam.
+- Cada convite vale uma vez, por 10 minutos. As seis palavras são o ingresso inteiro: quem usar primeiro entra, sem segunda conferência. Envie só para o amigo certo e, se vazarem antes de ele entrar, feche o convite e crie outro.
 - Até 5 pessoas por sala, todas online ao mesmo tempo.
 - Muitos serviços de streaming bloqueiam a captura de vídeo protegido, então a tela compartilhada fica preta. Compartilhar nunca substitui uma assinatura.
 - O navegador precisa conseguir reproduzir o arquivo do anfitrião. Alguns formatos, como certos arquivos MKV, não tocam em todos os navegadores.

@@ -157,11 +157,7 @@ try {
   await bia.app.click('#open-join');
   for (let i = 0; i < 6; i++) await bia.app.fill(`#join-word-${i}`, w[i]);
   await bia.app.click('#join-go');
-  const confirm = await words(bia.app, '.confirm-words');
-  await ana.app.waitForSelector('#confirm-word-0');
-  for (let i = 0; i < 6; i++) await ana.app.fill(`#confirm-word-${i}`, confirm[i]);
-  await ana.app.click('#confirm-go');
-  await bia.app.waitForSelector('.room', { timeout: 30000 });
+  await bia.app.waitForSelector('.room', { timeout: 45000 });
   await ana.app.click('#invite-modal .modal-x');
   log('Bia joined Ana\'s room');
 

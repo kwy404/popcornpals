@@ -9,7 +9,7 @@
 // combobox with a listbox popup, #word-suggest): arrow keys pick, Enter or a
 // click takes the word, Escape closes it.
 
-import { WORD_COUNT, normalizeWord, resolveWord, splitPhrase, suggestWords, wordsFromLink } from '../core/words.js?v=8d18b76429';
+import { WORD_COUNT, normalizeWord, resolveWord, splitPhrase, suggestWords, wordsFromLink } from '../core/words.js?v=a602c47ba0';
 
 function cellsOf(input) {
   const grid = input.closest('.word-grid');

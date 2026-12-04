@@ -32,13 +32,13 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/righteous-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts/fonts.css?v=8d18b76429">
-<link rel="stylesheet" href="../fonts/ja/mochiy-pop-one.css?v=8d18b76429">
+<link rel="stylesheet" href="../fonts/fonts.css?v=a602c47ba0">
+<link rel="stylesheet" href="../fonts/ja/mochiy-pop-one.css?v=a602c47ba0">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
-<link rel="stylesheet" href="../site/site.css?v=8d18b76429">
+<link rel="stylesheet" href="../site/site.css?v=a602c47ba0">
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
-<script type="module" src="../site/site.js?v=8d18b76429"></script>
+<script type="module" src="../site/site.js?v=a602c47ba0"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"popcornpals","description":"YouTube、手元の動画ファイル、画面共有を最大4人の友達と同期して視聴。音声通話とチャット付き。無料、ピアツーピア、アカウント不要。","url":"https://kwy404.github.io/popcornpals/ja/","codeRepository":"https://github.com/kwy404/popcornpals","programmingLanguage":"JavaScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Alexandre Kohler","url":"https://github.com/kwy404"},"inLanguage":"ja","image":"https://kwy404.github.io/popcornpals/og-ja.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"popcornpals","url":"https://kwy404.github.io/popcornpals/app/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"友達とオンラインで一緒に動画を観るには?","acceptedAnswer":{"@type":"Answer","text":"popcornpals を開いて「ルームを作る」を押し、6つの単語、QRコード、招待リンクのどれかを友達に送ります。全員が入ったら、YouTube のリンク、動画ファイル、共有する画面のどれかを選んで再生を押すだけ。再生、一時停止、シークが全員で同期します。"}},{"@type":"Question","name":"友達も動画ファイルが必要ですか?","acceptedAnswer":{"@type":"Answer","text":"いいえ。1人がファイルを選べば、その人の端末から配信されて全員で観られます。全員がすでに同じファイルを持っている場合は、高画質モードで各自のコピーを再生し、流れるのは同期メッセージだけです。"}},{"@type":"Question","name":"一部のサービスを共有すると、友達の画面が真っ黒になるのはなぜ?","acceptedAnswer":{"@type":"Answer","text":"多くのストリーミングサービスは保護された動画の画面キャプチャをブロックするため、共有された映像が黒くなります。popcornpals ではどうにもできません。代わりに拡張機能を使ってください。全員がサイト上で自分のアカウントと契約で動画を再生します。"}},{"@type":"Question","name":"何人で一緒に観られますか?","acceptedAnswer":{"@type":"Answer","text":"1つのルームに最大5人です。あなたと友達4人が、同時にオンラインにいる場合です。"}},{"@type":"Question","name":"プライベートですか?","acceptedAnswer":{"@type":"Answer","text":"動画、音声、チャットは端末同士を直接結び、DTLS で暗号化されます。アカウントも私たちのサーバーもありません。6つの単語に使う公開リレーを通るのは、暗号化された接続用データだけです。"}},{"@type":"Question","name":"接続できないときは?","acceptedAnswer":{"@type":"Answer","text":"職場や学校などの厳しいネットワークでは、直接接続がブロックされることがあります。別のネットワークを試すか、アプリの設定で自分の TURN サーバーを追加すると、そこを経由して接続できます。"}},{"@type":"Question","name":"何かインストールが必要ですか?","acceptedAnswer":{"@type":"Answer","text":"いいえ。popcornpals はブラウザで動き、お好みでアプリとしてインストールもできます。拡張機能はオプションで、ストリーミングサイトを同期したいときだけ必要です。"}},{"@type":"Question","name":"popcornpals は無料ですか?","acceptedAnswer":{"@type":"Answer","text":"はい。無料で、MIT ライセンスのオープンソースです。広告もトラッキングもありません。ソースコードは GitHub にあります。"}}]}</script>
@@ -243,7 +243,7 @@
 <g transform="translate(86 78)"><rect width="28" height="28" rx="3" fill="var(--a-cream)"/><path d="M4 4h7v7H4zM17 4h7v7h-7zM4 17h7v7H4zM15 15h3v3h-3zM20 19h4v5h-4zM15 21h3v3h-3z" fill="var(--a-ink)"/></g>
 <g class="pp-svg-swing" transform="translate(150 40)"><path d="M0-30V-6" stroke="var(--a-ink)" stroke-width="2"/><rect x="-14" y="-6" width="28" height="40" rx="6" fill="var(--a-butter)"/><circle cx="0" cy="1" r="3" fill="var(--a-ink)"/><path d="M-7 12h14M-7 18h10M-7 24h12" stroke="var(--a-ink)" stroke-width="2" stroke-linecap="round"/></g>
 <g transform="translate(40 50)"><path d="M-8-14h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H-2l-7 6V4h-1a4 4 0 0 1-4-4v-10a4 4 0 0 1 4-4z" fill="var(--a-cream)"/><path d="M-6-6h12M-6-1h8" stroke="var(--a-ink)" stroke-width="2" stroke-linecap="round"/></g>
-</svg></div><p class="pp-stop-no">ステップ 2</p><h3>6つの単語、QRコード、リンクを共有</h3><p>大きな招待ボタンを押します。友達は6つの単語を入力するか、コードを読み取るか、リンクを開きます。3つとも同じ単語を運び、招待は1回限りで10分間有効です。</p></li>
+</svg></div><p class="pp-stop-no">ステップ 2</p><h3>6つの単語、QRコード、リンクを共有</h3><p>大きな招待ボタンを押します。友達は6つの単語を入力するか、コードを読み取るか、リンクを開くだけでルームに入れます。3つとも同じ単語を運び、確認の手順はなく、招待は1回限りで10分間有効です。</p></li>
 <li class="pp-stop pp-reveal"><div class="pp-stop-art"><svg class="pp-spot" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
 <rect x="34" y="12" width="132" height="66" rx="6" fill="var(--a-screen)"/><rect x="34" y="12" width="132" height="66" rx="6" fill="none" stroke="var(--a-ink)" stroke-width="3"/>
 <path d="M92 32v26l22-13z" fill="var(--a-cherry)"/>
@@ -283,30 +283,21 @@
 </div>
 </section>
 
-<section class="pp-sec pp-ticket-sec" id="ticket" aria-labelledby="ticket-h" v-data="{ side: 'invite' }">
+<section class="pp-sec pp-ticket-sec" id="ticket" aria-labelledby="ticket-h">
 <div class="pp-wrap pp-ticket-grid">
 <div class="pp-ticket-copy">
-<header class="pp-head"><p class="pp-eyebrow pp-neon">チケット</p><h2 id="ticket-h">6つの単語がチケットです。</h2><p class="pp-lede">アカウントは不要。6つの単語を、テキスト、QRコード、リンクのどれかで共有し、もう1組の6つの単語で本人確認をします。</p></header>
-<div class="pp-seg" role="group" aria-label="タグに表示する単語">
-<button type="button" class="pp-seg-btn" :class="{ 'is-on': side === 'invite' }" :aria-pressed="side === 'invite' ? 'true' : 'false'" @click="side = 'invite'">1. 招待</button>
-<button type="button" class="pp-seg-btn" :class="{ 'is-on': side === 'check' }" :aria-pressed="side === 'check' ? 'true' : 'false'" @click="side = 'check'">2. 確認</button>
-</div>
-<dl class="pp-stub"><div><dt>ルーム</dt><dd>最大5人</dd></div><div><dt>有効</dt><dd>1回限り、10分</dd></div><div><dt>リンク</dt><dd><code>#join=</code></dd></div></dl>
-<p class="pp-small">単語は例です。招待のたびに新しく作られます。リンクでは単語は # のあとに置かれ、この部分はブラウザがどのサーバーにも送りません。単語は公開リレーで出会い、単語から作った鍵で暗号化され、確認を3回間違えるとゲストは入れません。</p>
+<header class="pp-head"><p class="pp-eyebrow pp-neon">チケット</p><h2 id="ticket-h">6つの単語がチケットです。</h2><p class="pp-lede">アカウントも確認も不要。6つの単語を、テキスト、QRコード、リンクのどれかで共有すれば、友達はそのまま入れます。</p></header>
+<dl class="pp-stub"><div><dt>ルーム</dt><dd>最大5人</dd></div><div><dt>有効</dt><dd>1回限り、10分</dd></div><div><dt>確認</dt><dd>なし</dd></div><div><dt>リンク</dt><dd><code>#join=</code></dd></div></dl>
+<p class="pp-small">単語は例です。招待のたびに新しく作られます。リンクでは単語は # のあとに置かれ、この部分はブラウザがどのサーバーにも送りません。単語は公開リレーで出会い、単語から作った鍵で暗号化されるので、単語を知っている人しか入れません。1つの招待で入れるのは1人だけなので、招待したい友達にだけ送ってください。</p>
 </div>
 <div class="pp-mirror-wrap">
 <div class="pp-mirror" aria-hidden="true"><span></span></div>
 <div class="pp-tag-swing">
-<div class="pp-tag" :class="{ 'is-check': side === 'check' }">
-<div class="pp-tag-face pp-tag-front" :aria-hidden="side === 'check' ? 'true' : 'false'">
+<div class="pp-tag">
+<div class="pp-tag-face">
 <p class="pp-tag-kicker">友達1名様入場</p><p class="pp-tag-title pp-neon">popcornpals</p>
 <ol class="pp-words" aria-label="招待の単語の例"><li><span>1</span>dream</li><li><span>2</span>foot</li><li><span>3</span>word</li><li><span>4</span>divide</li><li><span>5</span>drastic</li><li><span>6</span>about</li></ol>
-<p class="pp-tag-cap">友達はこの単語を入力するか、QRコードを読み取るか、招待リンクを開きます。リンクならすぐにルームへ入れます。</p>
-</div>
-<div class="pp-tag-face pp-tag-back" :aria-hidden="side === 'check' ? 'false' : 'true'">
-<p class="pp-tag-kicker">2. 確認</p><p class="pp-tag-title pp-neon">popcornpals</p>
-<ol class="pp-words" aria-label="確認の単語の例"><li><span>1</span>velvet</li><li><span>2</span>orbit</li><li><span>3</span>lemon</li><li><span>4</span>harbor</li><li><span>5</span>pilot</li><li><span>6</span>cherry</li></ol>
-<p class="pp-tag-cap">友達がこの単語を読み上げます。あなたが入力すると、ゲートが開きます。</p>
+<p class="pp-tag-cap">友達はこの単語を貼り付けるか、QRコードを読み取るか、招待リンクを開くだけでルームに入れます。読み上げも承認もいりません。</p>
 </div>
 </div>
 </div>

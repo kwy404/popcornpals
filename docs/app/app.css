@@ -303,7 +303,6 @@ body.app {
 .join-form .btn-block { margin-top: 18px; }
 .join-form #join-name { width: 100%; }
 .join-wait { display: grid; justify-items: center; gap: 14px; text-align: center; padding: 30px 0; }
-.join-confirm { text-align: center; }
 
 /* Six word inputs */
 
@@ -330,14 +329,6 @@ body.app {
 .word-field { width: 100%; padding-left: 28px; font-size: 1rem; letter-spacing: 0.01em; }
 .word-cell.is-ok .word-field { border-color: color-mix(in oklab, var(--rose) 55%, transparent); }
 .word-cell.is-bad .word-field { border-color: #b4505d; }
-.word-grid.is-wrong { animation: shake 0.4s; }
-
-@keyframes shake {
-  25% { transform: translateX(-6px); }
-  50% { transform: translateX(5px); }
-  75% { transform: translateX(-3px); }
-}
-
 /* The ticket: six words and a QR */
 
 .ticket {
@@ -399,15 +390,6 @@ body.app {
 
 .set-device label { font-size: 0.9375rem; }
 .set-device .select { max-width: min(100%, 300px); flex: 1 1 200px; }
-
-.confirm-words {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 24px 0 16px;
-  padding: 18px;
-  border: var(--hair);
-  border-radius: 18px;
-  background: var(--surface-2);
-}
 
 .invite-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; font-size: 0.875rem; }
 .invite-wait { display: grid; justify-items: center; gap: 14px; text-align: center; padding: 18px 0; }
@@ -811,7 +793,6 @@ body.app {
   .link-row { flex-wrap: wrap; }
   .link-row .btn { flex: 1 1 auto; justify-content: center; }
   .word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .confirm-words { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 420px) {
