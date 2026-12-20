@@ -108,7 +108,7 @@ function topBar({ lang, t, base, home }) {
 ${LANGS.map((l) => `<li><a href="${link(l)}" lang="${HTML_LANG[l]}" hreflang="${HTML_LANG[l]}" data-lang="${l}"${l === lang ? ' aria-current="page"' : ''}>${ic('check', 'pp-tick')}${NAMES[l]}</a></li>`).join('')}
 </ul>
 </div>
-<button type="button" class="pp-tool" v-theme-toggle aria-label="${esc(t('theme.label'))}" title="${esc(t('theme.label'))}">${ic('moon', 'pp-ti-dark')}${ic('sun', 'pp-ti-light')}</button>
+<a class="pp-tool" href="https://github.com/sponsors/kwy404" rel="noopener" aria-label="Sponsor" title="Sponsor"><svg class="pp-ic" viewBox="0 0 24 24" width="20" height="20" style="fill:#ea4aaa;stroke:none" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 4 1.2 5.4 3.1 1.4-1.9 3.2-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><button type="button" class="pp-tool" v-theme-toggle aria-label="${esc(t('theme.label'))}" title="${esc(t('theme.label'))}">${ic('moon', 'pp-ti-dark')}${ic('sun', 'pp-ti-light')}</button>
 <a class="pp-btn pp-btn-main pp-btn-sm pp-top-cta" href="${base}app/" data-honk>${t('cta.start')}</a>
 <button type="button" class="pp-tool pp-burger" aria-controls="pp-nav" :aria-expanded="nav ? 'true' : 'false'" @click="nav = !nav" aria-label="${esc(t('nav.label'))}"><span></span><span></span><span></span></button>
 </div>
